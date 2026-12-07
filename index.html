@@ -1,0 +1,4862 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zema & Gold — Beauty Salon Booking Request</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #13090f;
+            --bg-elevated: #1d0f17;
+            --card: #26141e;
+            --card-soft: #311a27;
+            --ink: #fff7fb;
+            --muted: #b997a8;
+            --rose: #d9437a;
+            --rose-bright: #f45b93;
+            --rose-glow: rgba(217, 67, 122, 0.35);
+            --gold: #ecc07c;
+            --gold-dark: #b68038;
+            --emerald: #22c55e;
+            --danger: #f87171;
+            --line: rgba(255, 224, 238, 0.09);
+            --line-strong: rgba(255, 224, 238, 0.18);
+            --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 50% 0%, #311525 0%, var(--bg) 52%);
+            color: var(--ink);
+            padding-bottom: 98px;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .app-shell {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        button,
+        input,
+        textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        /* ===== Topbar ===== */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 18px;
+            background: rgba(19, 9, 15, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .icon-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: var(--bg-elevated);
+            color: var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            position: relative;
+        }
+
+        .badge-dot {
+            position: absolute;
+            top: 7px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--rose-bright);
+            box-shadow: 0 0 8px var(--rose-bright);
+        }
+
+        .brand-center {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .brand-logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid rgba(236, 192, 124, 0.35);
+            flex-shrink: 0;
+        }
+
+        .brand-center h1 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1;
+            color: var(--ink);
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-center p {
+            margin: 2px 0 0;
+            font-size: 9.5px;
+            color: var(--gold);
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ===== Greeting + Search ===== */
+        .greeting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 15px 18px 10px;
+        }
+
+        .greeting-row h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .greeting-row p {
+            margin: 3px 0 0;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .loc-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: var(--card);
+            border: 1px solid rgba(236, 192, 124, 0.28);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .search-wrap {
+            padding: 0 18px 14px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--card);
+            border: 1px solid var(--line-strong);
+            border-radius: 14px;
+            padding: 10px 14px;
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--ink);
+            font-size: 13px;
+        }
+
+        .search-box input::placeholder {
+            color: var(--muted);
+        }
+
+        /* ===== Hero Banner ===== */
+        .hero-banner {
+            margin: 0 18px 16px;
+            padding: 17px;
+            border-radius: 22px;
+            background: linear-gradient(130deg, #42192e 0%, #632343 52%, #29101d 100%);
+            border: 1px solid rgba(236, 192, 124, 0.34);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .hero-art {
+            width: 80px;
+            height: 94px;
+            border-radius: 16px;
+            background: linear-gradient(155deg, rgba(244, 91, 147, 0.28), rgba(236, 192, 124, 0.16));
+            border: 1px solid rgba(236, 192, 124, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .hero-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-art span:first-child {
+            font-size: 38px;
+            line-height: 1;
+        }
+
+        .hero-art small {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .hero-title {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-style: italic;
+            font-size: 23px;
+            line-height: 1.02;
+            margin: 0;
+            color: #fff0e2;
+        }
+
+        .price-seal {
+            background: radial-gradient(circle at 30% 30%, #f8d79e, var(--gold-dark));
+            color: #210f04;
+            border-radius: 50%;
+            width: 58px;
+            height: 58px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            line-height: 1.05;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            flex-shrink: 0;
+            border: 1.5px dashed rgba(33, 15, 4, 0.35);
+        }
+
+        .price-seal span {
+            font-size: 8px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .price-seal strong {
+            font-size: 11px;
+        }
+
+        .hero-sub {
+            margin: 6px 0 11px;
+            font-size: 11px;
+            color: #f4d0e2;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            color: #fff;
+            font-size: 11.5px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px var(--rose-glow);
+        }
+
+        /* ===== 4-Tile Category Grid + Sub Pills ===== */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 9px;
+            padding: 0 18px 12px;
+        }
+
+        .cat-tile {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 11px 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+        }
+
+        .cat-tile .cat-ico {
+            font-size: 21px;
+            line-height: 1;
+        }
+
+        .cat-tile span {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .cat-tile.active {
+            background: linear-gradient(180deg, rgba(217, 67, 122, 0.6), rgba(145, 34, 77, 0.72));
+            border-color: var(--rose-bright);
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(217, 67, 122, 0.28);
+        }
+
+        .cats-sub {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 0 18px 14px;
+            scrollbar-width: none;
+        }
+
+        .cats-sub::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-pill {
+            flex: 0 0 auto;
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--bg-elevated);
+            color: var(--muted);
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .cat-pill.active {
+            background: var(--rose);
+            border-color: var(--rose);
+            color: #fff;
+        }
+
+        /* ===== Section Header ===== */
+        .sec-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 18px 11px;
+        }
+
+        .sec-head h3 {
+            margin: 0;
+            font-size: 15.5px;
+            font-weight: 700;
+        }
+
+        .sec-link {
+            background: none;
+            border: none;
+            color: var(--rose-bright);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 0;
+        }
+
+        /* ===== Services Grid ===== */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 0 18px 20px;
+        }
+
+        .svc {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+            transition: border-color 0.18s ease;
+        }
+
+        .svc.selected-card {
+            border-color: var(--rose-bright);
+            box-shadow: 0 8px 22px rgba(217, 67, 122, 0.25);
+        }
+
+        .svc-visual {
+            height: 104px;
+            position: relative;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(160deg, #3e1c2f 0%, #210f19 100%);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .svc-emoji {
+            font-size: 40px;
+        }
+
+        .svc-tag {
+            position: absolute;
+            bottom: 8px;
+            left: 9px;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(236, 192, 124, 0.16);
+            border: 1px solid rgba(236, 192, 124, 0.35);
+            color: var(--gold);
+            font-size: 9.5px;
+            font-weight: 700;
+        }
+
+        .svc-dur-badge {
+            position: absolute;
+            top: 9px;
+            left: 9px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(19, 9, 15, 0.78);
+            border: 1px solid var(--line);
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .fav-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: rgba(19, 9, 15, 0.72);
+            color: var(--ink);
+            font-size: 13px;
+            display: grid;
+            place-items: center;
+        }
+
+        .fav-btn.liked {
+            color: var(--rose-bright);
+            border-color: var(--rose-bright);
+        }
+
+        .svc-body {
+            padding: 11px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .svc-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.25;
+        }
+
+        .svc-amh {
+            font-size: 10.5px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 1px;
+        }
+
+        .svc-desc {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+            line-height: 1.35;
+            min-height: 29px;
+        }
+
+        .svc-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        .price {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .pick-btn {
+            padding: 6px 11px;
+            border-radius: 999px;
+            border: 1px solid var(--rose-bright);
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 0 3px 10px var(--rose-glow);
+            white-space: nowrap;
+        }
+
+        .pick-btn.picked {
+            background: rgba(34, 197, 94, 0.16);
+            border-color: var(--emerald);
+            color: #86efac;
+            box-shadow: none;
+        }
+
+        .empty-state-box {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 24px 16px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* ===== Quick Date & Time + Stylist Spotlight ===== */
+        .quick-card {
+            margin: 0 18px 14px;
+            padding: 15px;
+            border-radius: 20px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+        }
+
+        .quick-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .quick-head small {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .date-pills {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) 42px;
+            gap: 7px;
+            margin-bottom: 10px;
+        }
+
+        .date-pill {
+            padding: 8px 4px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--bg-elevated);
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.3;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .date-pill strong {
+            display: block;
+            color: var(--ink);
+            font-size: 11.5px;
+        }
+
+        .date-pill.closed-day {
+            opacity: 0.45;
+        }
+
+        .date-pill.active {
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            border-color: var(--rose-bright);
+            color: #fff;
+        }
+
+        .date-pill.active strong {
+            color: #fff;
+        }
+
+        .cal-trigger {
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--bg-elevated);
+            color: var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+        }
+
+        .quick-times {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+        }
+
+        .q-time {
+            padding: 8px 4px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--bg-elevated);
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .q-time:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .q-time.active {
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            border-color: var(--rose-bright);
+            color: #fff;
+        }
+
+        .avail-disclaimer {
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .stylist-spotlight {
+            margin: 0 18px 20px;
+            padding: 14px 15px;
+            border-radius: 20px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .stylist-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4b2338, #28141e);
+            border: 1.5px solid var(--gold);
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .stylist-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .stylist-info small {
+            display: block;
+            font-size: 10.5px;
+            color: var(--muted);
+        }
+
+        .stylist-info strong {
+            display: block;
+            font-size: 13.5px;
+            margin: 2px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stylist-sub {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .book-pill-btn {
+            padding: 10px 15px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            color: #fff;
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px var(--rose-glow);
+            white-space: nowrap;
+        }
+
+        .salon-info-footer {
+            margin: 0 18px 16px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--line);
+            font-size: 11.5px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* ===== Bottom Nav ===== */
+        .bottom-nav {
+            position: fixed;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            z-index: 25;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            align-items: center;
+            padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+            background: rgba(19, 9, 15, 0.95);
+            backdrop-filter: blur(16px);
+            border-top: 1px solid var(--line);
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            color: var(--muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 6px 4px;
+            border-radius: 14px;
+            position: relative;
+        }
+
+        .nav-item .nav-ico {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            color: #fff;
+        }
+
+        .nav-badge {
+            position: absolute;
+            top: 2px;
+            right: 14px;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 999px;
+            background: var(--gold);
+            color: #1f0e03;
+            font-size: 10px;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+        }
+
+        /* ===== Sheet ===== */
+        .sheet {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: none;
+        }
+
+        .sheet.open {
+            display: block;
+        }
+
+        .sheet-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(8, 3, 6, 0.74);
+            backdrop-filter: blur(4px);
+        }
+
+        .sheet-panel {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            max-height: 92vh;
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--line-strong);
+            border-radius: 26px 26px 0 0;
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.22s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translate(-50%, 100%);
+            }
+
+            to {
+                transform: translate(-50%, 0);
+            }
+        }
+
+        .sheet-handle {
+            width: 42px;
+            height: 4px;
+            background: var(--line-strong);
+            border-radius: 999px;
+            margin: 10px auto 0;
+        }
+
+        .sheet-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .sheet-head h2 {
+            margin: 0;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 22px;
+        }
+
+        .icon-btn {
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--ink);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 15px;
+            display: grid;
+            place-items: center;
+        }
+
+        .sheet-body {
+            overflow-y: auto;
+            padding: 6px 20px 14px;
+            flex: 1;
+        }
+
+        .sheet-foot {
+            padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+            border-top: 1px solid var(--line);
+            background: var(--bg-elevated);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            padding: 10px 0 4px;
+        }
+
+        .prog-step {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .prog-step .bar {
+            height: 4px;
+            border-radius: 999px;
+            background: var(--line-strong);
+        }
+
+        .prog-step.done {
+            color: var(--gold);
+        }
+
+        .prog-step.done .bar {
+            background: linear-gradient(90deg, var(--rose-bright), var(--gold));
+        }
+
+        .section {
+            padding: 14px 0;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .section-title .num {
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background: rgba(217, 67, 122, 0.22);
+            border: 1px solid var(--rose);
+            color: var(--rose-bright);
+            display: grid;
+            place-items: center;
+            font-size: 11px;
+        }
+
+        .line {
+            display: grid;
+            grid-template-columns: 40px 1fr auto auto;
+            gap: 10px;
+            align-items: center;
+            padding: 8px 0;
+        }
+
+        .line-emoji {
+            font-size: 22px;
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
+
+        .line-name {
+            font-weight: 600;
+            font-size: 13.5px;
+        }
+
+        .line-meta {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .remove-chip {
+            border: 1px solid var(--line-strong);
+            background: var(--card);
+            color: var(--muted);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .remove-chip:hover {
+            border-color: var(--rose-bright);
+            color: var(--ink);
+        }
+
+        .line-total {
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--gold);
+            min-width: 66px;
+            text-align: right;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 16px 10px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .req-star {
+            color: var(--rose-bright);
+        }
+
+        .text-input,
+        .textarea-input,
+        input[type="date"] {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--line-strong);
+            border-radius: 12px;
+            background: var(--card);
+            font-size: 13.5px;
+            color: var(--ink);
+            outline: none;
+            color-scheme: dark;
+        }
+
+        .text-input:focus,
+        .textarea-input:focus,
+        input[type="date"]:focus {
+            border-color: var(--rose-bright);
+        }
+
+        .text-input.invalid,
+        input[type="date"].invalid {
+            border-color: var(--danger);
+        }
+
+        .textarea-input {
+            resize: vertical;
+            min-height: 54px;
+        }
+
+        .times {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .time {
+            padding: 9px 4px;
+            border-radius: 10px;
+            border: 1px solid var(--line-strong);
+            background: var(--card);
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .time.selected {
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            border-color: var(--rose-bright);
+            color: #fff;
+        }
+
+        .time:disabled {
+            opacity: 0.32;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .time-hint {
+            margin-top: 9px;
+            font-size: 11.5px;
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.45;
+        }
+
+        .time-hint.error-text {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .stylists {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .stylist {
+            padding: 8px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--line-strong);
+            background: var(--card);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .stylist.selected {
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            border-color: var(--rose-bright);
+            color: #fff;
+        }
+
+        .field-row {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .summary {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 11px 14px;
+            margin-bottom: 10px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+            padding: 2px 0;
+            color: var(--muted);
+        }
+
+        .summary-row span:last-child {
+            text-align: right;
+            color: var(--ink);
+        }
+
+        .summary-row.total {
+            border-top: 1px dashed var(--line-strong);
+            margin-top: 6px;
+            padding-top: 8px;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .summary-row.total span:last-child {
+            color: var(--gold);
+        }
+
+        .validation-banner {
+            display: none;
+            margin-bottom: 8px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: rgba(248, 113, 113, 0.14);
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            color: #fecaca;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .validation-banner.show {
+            display: block;
+        }
+
+        .request-notice {
+            margin: 8px 0 2px;
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.45;
+            text-align: center;
+        }
+
+        .fallback-box {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid rgba(236, 192, 124, 0.35);
+            font-size: 11.5px;
+            color: var(--ink);
+        }
+
+        .fallback-box.show {
+            display: block;
+        }
+
+        .fallback-box textarea {
+            width: 100%;
+            margin-top: 6px;
+            background: var(--bg);
+            color: var(--ink);
+            border: 1px solid var(--line-strong);
+            border-radius: 8px;
+            padding: 8px;
+            font-size: 11px;
+            min-height: 92px;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .btn-grid.has-whatsapp {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 13px 12px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+
+        .btn:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+
+        .btn-telegram {
+            background: #0088cc;
+            color: #fff;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #0b1910;
+        }
+
+        .btn-copy-alt {
+            margin-top: 6px;
+            background: var(--card-soft);
+            color: var(--gold);
+            border: 1px solid rgba(236, 192, 124, 0.35);
+            padding: 8px 10px;
+            font-size: 12px;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted);
+            font-size: 12.5px;
+            padding: 8px;
+            margin-top: 4px;
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 84px;
+            transform: translate(-50%, 20px);
+            background: var(--card-soft);
+            border: 1px solid var(--rose);
+            color: var(--ink);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 50;
+            box-shadow: var(--shadow);
+            max-width: 92vw;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- ===== TOP BAR ===== -->
+        <header class="topbar">
+            <button class="icon-circle" id="menuBtn" type="button" aria-label="Show full service menu">☰</button>
+            <div class="brand-center">
+                <img class="brand-logo-img" id="brandLogoImg" alt="" style="display:none">
+                <svg id="brandLogoSvg" width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <path d="M18 5C15 11 15 17 18 23C21 17 21 11 18 5Z" stroke="#ecc07c" stroke-width="1.8"
+                        stroke-linejoin="round" />
+                    <path d="M18 23C12 19 8 14 9 9C13 11 16 16 18 23Z" stroke="#ecc07c" stroke-width="1.8"
+                        stroke-linejoin="round" />
+                    <path d="M18 23C24 19 28 14 27 9C23 11 20 16 18 23Z" stroke="#ecc07c" stroke-width="1.8"
+                        stroke-linejoin="round" />
+                    <path d="M18 24C10 23 5 19 4 15C9 15 14 18 18 24Z" stroke="#ecc07c" stroke-width="1.8"
+                        stroke-linejoin="round" />
+                    <path d="M18 24C26 23 31 19 32 15C27 15 22 18 18 24Z" stroke="#ecc07c" stroke-width="1.8"
+                        stroke-linejoin="round" />
+                </svg>
+                <div style="min-width:0">
+                    <h1 id="salonNameHeading">beauty salon &amp; name</h1>
+                    <p id="salonTagline">Shuruba · Wigs · Bridal</p>
+                </div>
+            </div>
+            <button class="icon-circle" id="notifBtn" type="button" aria-label="Open booking request review">
+                🔔<span class="badge-dot" id="notifDot" style="display:none"></span>
+            </button>
+        </header>
+
+        <!-- ===== GREETING + SEARCH ===== -->
+        <section class="greeting-row">
+            <div>
+                <h2 id="greetingTitle">Selam, Welcome 👋</h2>
+                <p id="salonSubdesc">Request an appointment via Telegram</p>
+            </div>
+            <div class="loc-pill" id="locationPill">📍 Bole, Addis Ababa</div>
+        </section>
+
+        <div class="search-wrap">
+            <div class="search-box">
+                <span aria-hidden="true">🔍</span>
+                <input type="text" id="searchInput" placeholder="Search Shuruba, Frontal, Bridal, Gel Nails..."
+                    aria-label="Search salon services">
+            </div>
+        </div>
+
+        <!-- ===== HERO PROMO BANNER ===== -->
+        <section class="hero-banner">
+            <div class="hero-art" id="heroArtBox">
+                <span aria-hidden="true">👑</span>
+                <small>Bridal &amp; Glam</small>
+            </div>
+            <div class="hero-content">
+                <div class="hero-top">
+                    <h3 class="hero-title" id="heroTitle">Habesha Bridal<br>&amp; Melse Glam</h3>
+                    <div class="price-seal">
+                        <span>From</span>
+                        <strong id="heroPrice">ETB 4,500</strong>
+                    </div>
+                </div>
+                <p class="hero-sub" id="heroSub">Bridal Makeup • Traditional Shuruba • Styling</p>
+                <button class="hero-cta" id="heroBookBridal" type="button">Request Bridal →</button>
+            </div>
+        </section>
+
+        <!-- ===== 4-TILE CATEGORY GRID + SUB PILLS ===== -->
+        <div class="cat-grid" id="catGrid"></div>
+        <div class="cats-sub" id="catsSub"></div>
+
+        <!-- ===== SERVICES ===== -->
+        <div class="sec-head">
+            <h3 id="servicesHeading">Popular Salon Services</h3>
+            <button class="sec-link" id="viewAllBtn" type="button">View Full Menu →</button>
+        </div>
+        <main class="services" id="services" aria-live="polite"></main>
+
+        <!-- ===== QUICK DATE & TIME ===== -->
+        <section class="quick-card">
+            <div class="quick-head">
+                <span>📅 Preferred Date &amp; Time</span>
+                <small id="hoursBadge">Open 08:00–20:00</small>
+            </div>
+            <div class="date-pills" id="datePills"></div>
+            <div class="quick-times" id="quickTimes"></div>
+            <div class="avail-disclaimer" id="availDisclaimer">
+                Displayed slots are preferred times, not live calendar availability. Final confirmation comes from the
+                salon on Telegram.
+            </div>
+        </section>
+
+        <!-- ===== FEATURED STYLIST ===== -->
+        <section class="stylist-spotlight">
+            <div class="stylist-pic" id="spotStylistEmoji" aria-hidden="true">💇🏽‍♀️</div>
+            <div class="stylist-info">
+                <small>Preferred Stylist Option</small>
+                <strong id="spotStylistName">Tigist</strong>
+                <div class="stylist-sub" id="spotStylistRole">Shuruba &amp; Frontal Specialist</div>
+            </div>
+            <button class="book-pill-btn" id="openSheet" type="button">Review ›</button>
+        </section>
+
+        <!-- ===== SALON CONTACT & HOURS ===== -->
+        <footer class="salon-info-footer" id="salonFooter"></footer>
+    </div>
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <nav class="bottom-nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-nav="home" type="button">
+            <span class="nav-ico" aria-hidden="true">🏠</span>
+            <span>Home</span>
+        </button>
+        <button class="nav-item" data-nav="bookings" type="button">
+            <span class="nav-ico" aria-hidden="true">📅</span>
+            <span>Request</span>
+            <span class="nav-badge" id="barCount">0</span>
+        </button>
+        <button class="nav-item" data-nav="services" type="button">
+            <span class="nav-ico" aria-hidden="true">⊞</span>
+            <span>Menu</span>
+        </button>
+        <button class="nav-item" data-nav="offers" type="button">
+            <span class="nav-ico" aria-hidden="true">👑</span>
+            <span>Bridal</span>
+        </button>
+        <button class="nav-item" data-nav="profile" type="button">
+            <span class="nav-ico" aria-hidden="true">👤</span>
+            <span>Details</span>
+        </button>
+    </nav>
+
+    <!-- ===== BOOKING REQUEST SHEET ===== -->
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="sheet-backdrop" data-close></div>
+        <div class="sheet-panel">
+            <div class="sheet-handle"></div>
+            <div class="sheet-head">
+                <h2 id="sheetTitle">Booking Request</h2>
+                <button class="icon-btn" data-close type="button" aria-label="Close booking sheet">✕</button>
+            </div>
+
+            <div class="sheet-body">
+                <div class="progress-bar" id="progressBar" aria-label="Booking progress"></div>
+
+                <!-- 1. Services -->
+                <section class="section">
+                    <div class="section-title"><span class="num">1</span> Selected Services (1 per service)</div>
+                    <div id="cartList"></div>
+                </section>
+
+                <!-- 2. Date & Time -->
+                <section class="section">
+                    <div class="section-title"><span class="num">2</span> Preferred Date &amp; Time</div>
+                    <label class="field-label" for="dateInput">Appointment date <span class="req-star">*</span></label>
+                    <input type="date" id="dateInput">
+                    <div class="times" id="times"></div>
+                    <div class="time-hint" id="timeHint"></div>
+                </section>
+
+                <!-- 3. Stylist -->
+                <section class="section">
+                    <div class="section-title"><span class="num">3</span> Preferred Stylist</div>
+                    <div class="stylists" id="stylists"></div>
+                </section>
+
+                <!-- 4. Customer Information -->
+                <section class="section">
+                    <div class="section-title"><span class="num">4</span> Your Information</div>
+                    <div class="field-row">
+                        <div class="field">
+                            <label class="field-label" for="custName">Full name <span class="req-star">*</span></label>
+                            <input type="text" id="custName" class="text-input" placeholder="e.g. Selamawit Kebede"
+                                autocomplete="name">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="custPhone">Phone number <span
+                                    class="req-star">*</span></label>
+                            <input type="tel" id="custPhone" class="text-input" placeholder="e.g. 0911 23 45 67"
+                                inputmode="tel" autocomplete="tel">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="custNotes">Additional notes (optional)</label>
+                            <textarea id="custNotes" class="textarea-input"
+                                placeholder="Style preference, hair length, event time, or questions..."></textarea>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="sheet-foot">
+                <div class="summary" id="summary"></div>
+                <div class="validation-banner" id="validationBanner" role="alert"></div>
+
+                <div class="btn-grid" id="actionBtnGrid">
+                    <button class="btn btn-telegram" id="tgBtn" type="button">✈️ Open Telegram to Request</button>
+                    <button class="btn btn-whatsapp" id="waBtn" type="button" style="display:none">💬 WhatsApp
+                        Request</button>
+                </div>
+
+                <div class="fallback-box" id="fallbackBox">
+                    <div>Telegram could not be opened automatically. Copy your booking request below and paste it into
+                        the salon's Telegram chat:</div>
+                    <textarea id="fallbackText" readonly aria-label="Booking request message to copy"></textarea>
+                    <button class="btn btn-copy-alt" id="copyFallbackBtn" type="button">📋 Copy Booking Message</button>
+                </div>
+
+                <p class="request-notice">
+                    <strong>How it works:</strong> Tapping Telegram opens the chat with your details pre-filled. You
+                    must press <strong>SEND</strong> in Telegram. This submits a <strong>booking request</strong>—it is
+                    not automatically confirmed until the salon replies.
+                </p>
+
+                <button class="btn btn-ghost" id="clearBtn" type="button">Clear booking selection</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        /* =========================================================================
+           1. SALON CONFIGURATION — EDIT THIS BLOCK FOR EACH SALON CLIENT
+           ========================================================================= */
+        const SALON_CONFIG = {
+            salonName: "beauty salon name",
+            salonDescription: "Shuruba, wigs, bridal makeup & nail care in Addis Ababa.",
+            tagline: "Shuruba · Wigs · Bridal",
+            address: "Bole Medhanialem, Addis Ababa",
+            phone: "+251 93 534 0105",
+            telegramUsername: "@Mina37896", // Without '@'. Leave empty "" if not configured.
+            whatsappNumber: "",                  // Optional digits with country code (e.g. "251911248890") or "" to hide.
+            currency: "ETB",
+
+            // Visual / Image settings (optional URLs; falls back cleanly to built-in icon/emoji)
+            logoUrl: "",
+            heroImageUrl: "",
+            heroTitle: "Habesha Bridal\n& Melse Glam",
+            heroSubtitle: "Bridal Makeup • Traditional Shuruba • Styling",
+            heroFeaturedServiceId: "bridal_full",
+
+            // Hours & Schedule rules (24-hour clock: 0–23)
+            openHour: 8,
+            closeHour: 20,
+            slotMinutes: 30,
+            closedDays: [0], // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+            minAdvanceDays: 0, // 0 = allow today (future slots only), 1 = tomorrow onward
+            maxAdvanceDays: 60,
+
+            // Stylists (optional role/emoji; customer can also pick "Any available")
+            allowAnyStylist: true,
+            stylists: [
+                { name: "Tigist", role: "Shuruba & Frontal Specialist", emoji: "💇🏽‍♀️" },
+                { name: "Rahel", role: "Bridal & Makeup Artist", emoji: "💄" },
+                { name: "Mahlet", role: "Nails & Spa Specialist", emoji: "💅🏽" },
+                { name: "Selam", role: "Silk Press & Hair Care", emoji: "✨" }
+            ],
+
+            // Categories
+            tileCategories: [
+                { id: "shuruba", label: "Shuruba & Braids", icon: "👑" },
+                { id: "hair", label: "Wigs & Hair", icon: "💇🏽‍♀️" },
+                { id: "bridal", label: "Bridal & Glam", icon: "💄" },
+                { id: "nails", label: "Nails & Pedi", icon: "💅🏽" }
+            ],
+            subCategories: [
+                { id: "all", label: "All Services" },
+                { id: "spa", label: "Facial & Spa" }
+            ],
+
+            // Services (price in currency units, duration in minutes)
+            services: [
+                { id: "shuruba_trad", name: "Traditional Shuruba", subtitle: "ባህላዊ ሹሩባ", desc: "Neat Ethiopian cornrows and scalp oil finish.", price: 750, duration: 120, cat: "shuruba", tag: "Popular", emoji: "👑" },
+                { id: "albaso", name: "Albaso Braiding", subtitle: "አልባሶ ሹሩባ", desc: "Raised crown braiding for holidays and events.", price: 1100, duration: 150, cat: "shuruba", tag: "Signature", emoji: "✨" },
+                { id: "knotless", name: "Knotless Braids", subtitle: "ኖትለስ ሹሩባ", desc: "Lightweight braided style with low tension.", price: 1800, duration: 210, cat: "shuruba", emoji: "💇🏽‍♀️" },
+                { id: "boho_braids", name: "Boho Braids", subtitle: "ቦሆ ሹሩባ", desc: "Braids styled with soft curled strands.", price: 2200, duration: 240, cat: "shuruba", emoji: "🌺" },
+
+                { id: "frontal_install", name: "Frontal / Wig Install", subtitle: "ፍሮንታል ዊግ", desc: "Lace fitting, hairline detailing, and styling.", price: 1600, duration: 120, cat: "hair", tag: "Popular", emoji: "💁🏽‍♀️" },
+                { id: "silk_press", name: "Silk Press & Steam", subtitle: "ሲልክ ፕረስ እና ስቲም", desc: "Steam conditioning with smooth blowout finish.", price: 950, duration: 90, cat: "hair", emoji: "💨" },
+                { id: "wash_style", name: "Wash & Twist Style", subtitle: "የፀጉር እጥበት እና ስታይል", desc: "Cleansing wash, detangling, and twist styling.", price: 600, duration: 60, cat: "hair", emoji: "🌿" },
+                { id: "keratin_treat", name: "Keratin Smoothing", subtitle: "ኬራቲን ትሪትመንት", desc: "Smoothing treatment for frizz control and shine.", price: 2500, duration: 150, cat: "hair", emoji: "🧴" },
+
+                { id: "bridal_full", name: "Habesha Bridal Glam", subtitle: "የሙሽራ ሜካፕ እና ስታይል", desc: "Bridal makeup, hair styling, and event prep.", price: 4500, duration: 180, cat: "bridal", tag: "Bridal", emoji: "👰🏽‍♀️" },
+                { id: "mize_glam", name: "Mize / Event Makeup", subtitle: "የሚዜ እና ፓርቲ ሜካፕ", desc: "Soft event makeup with lash application.", price: 1500, duration: 75, cat: "bridal", emoji: "💄" },
+                { id: "photo_glam", name: "Occasion Makeup", subtitle: "የምርቃት ሜካፕ", desc: "Clean camera-ready makeup for celebrations.", price: 1300, duration: 60, cat: "bridal", emoji: "📸" },
+
+                { id: "gel_mani", name: "Gel Manicure", subtitle: "ጄል ማኒኪዩር", desc: "Nail shaping, cuticle care, and gel polish.", price: 750, duration: 60, cat: "nails", tag: "Popular", emoji: "💅🏽" },
+                { id: "extensions", name: "Nail Extensions", subtitle: "የጥፍር ኤክስቴንሽን", desc: "Sculpted or soft-gel nail extensions.", price: 1300, duration: 90, cat: "nails", emoji: "💖" },
+                { id: "spa_pedi", name: "Spa Pedicure", subtitle: "ስፓ ፔዲኪዩር", desc: "Foot soak, gentle scrub, massage, and polish.", price: 800, duration: 60, cat: "nails", emoji: "🦶🏽" },
+
+                { id: "glow_facial", name: "Glow Facial", subtitle: "የፊት ፅዳት (ፌሻል)", desc: "Cleansing, steam, and hydrating facial mask.", price: 1100, duration: 60, cat: "spa", emoji: "🧖🏽‍♀️" },
+                { id: "brow_shape", name: "Eyebrow Shaping", subtitle: "ቅንድብ ማስተካከል", desc: "Neat brow shaping and optional tint.", price: 350, duration: 30, cat: "spa", emoji: "🪡" },
+                { id: "moroccan_bath", name: "Moroccan Bath", subtitle: "ሞሮካን ባዝ", desc: "Steam body exfoliation and oil finish.", price: 1800, duration: 90, cat: "spa", emoji: "🛁" },
+                { id: "relax_massage", name: "Relaxation Massage", subtitle: "ሪላክስ ማሳጅ", desc: "Soothing body massage to ease tension.", price: 1300, duration: 60, cat: "spa", emoji: "💆🏽‍♀️" }
+            ]
+        };
+
+        /* =========================================================================
+           2. SAFE CONFIGURATION NORMALIZER
+           ========================================================================= */
+        function normalizeConfig(raw) {
+            const cfg = raw && typeof raw === "object" ? raw : {};
+            const openHour = Number.isInteger(cfg.openHour) && cfg.openHour >= 0 && cfg.openHour <= 22 ? cfg.openHour : 8;
+            const closeHour = Number.isInteger(cfg.closeHour) && cfg.closeHour > openHour && cfg.closeHour <= 23 ? cfg.closeHour : 20;
+            const validIntervals = [15, 30, 45, 60];
+            const slotMinutes = validIntervals.includes(cfg.slotMinutes) ? cfg.slotMinutes : 30;
+            const closedDays = Array.isArray(cfg.closedDays)
+                ? cfg.closedDays.filter(d => Number.isInteger(d) && d >= 0 && d <= 6)
+                : [0];
+            const minAdvanceDays = Number.isInteger(cfg.minAdvanceDays) && cfg.minAdvanceDays >= 0 ? cfg.minAdvanceDays : 0;
+            const maxAdvanceDays = Number.isInteger(cfg.maxAdvanceDays) && cfg.maxAdvanceDays >= minAdvanceDays ? cfg.maxAdvanceDays : 60;
+
+            const services = Array.isArray(cfg.services) && cfg.services.length > 0
+                ? cfg.services
+                    .filter(s => s && typeof s.id === "string" && typeof s.name === "string")
+                    .map(s => ({
+                        id: s.id.trim(),
+                        name: s.name.trim(),
+                        subtitle: typeof s.subtitle === "string" ? s.subtitle.trim() : "",
+                        desc: typeof s.desc === "string" ? s.desc.trim() : "",
+                        price: typeof s.price === "number" && Number.isFinite(s.price) && s.price >= 0 ? s.price : 0,
+                        duration: typeof s.duration === "number" && Number.isFinite(s.duration) && s.duration > 0 ? s.duration : 30,
+                        cat: typeof s.cat === "string" && s.cat.trim() ? s.cat.trim() : "hair",
+                        tag: typeof s.tag === "string" ? s.tag.trim() : "",
+                        emoji: typeof s.emoji === "string" && s.emoji.trim() ? s.emoji.trim() : "✨"
+                    }))
+                : [{ id: "default_svc", name: "Salon Service", subtitle: "", desc: "Standard salon appointment.", price: 500, duration: 60, cat: "hair", tag: "", emoji: "✨" }];
+
+            const stylists = Array.isArray(cfg.stylists) && cfg.stylists.length > 0
+                ? cfg.stylists
+                    .filter(st => st && typeof st.name === "string" && st.name.trim())
+                    .map(st => ({
+                        name: st.name.trim(),
+                        role: typeof st.role === "string" && st.role.trim() ? st.role.trim() : "Salon Stylist",
+                        emoji: typeof st.emoji === "string" && st.emoji.trim() ? st.emoji.trim() : "💇🏽‍♀️"
+                    }))
+                : [{ name: "Lead Stylist", role: "Salon Specialist", emoji: "💇🏽‍♀️" }];
+
+            return {
+                salonName: typeof cfg.salonName === "string" && cfg.salonName.trim() ? cfg.salonName.trim() : "Beauty Salon",
+                salonDescription: typeof cfg.salonDescription === "string" ? cfg.salonDescription.trim() : "",
+                tagline: typeof cfg.tagline === "string" ? cfg.tagline.trim() : "",
+                address: typeof cfg.address === "string" ? cfg.address.trim() : "",
+                phone: typeof cfg.phone === "string" ? cfg.phone.trim() : "",
+                telegramUsername: typeof cfg.telegramUsername === "string" ? cfg.telegramUsername.trim().replace(/^@/, "") : "",
+                whatsappNumber: typeof cfg.whatsappNumber === "string" ? cfg.whatsappNumber.replace(/\D/g, "") : "",
+                currency: typeof cfg.currency === "string" && cfg.currency.trim() ? cfg.currency.trim() : "ETB",
+                logoUrl: typeof cfg.logoUrl === "string" ? cfg.logoUrl.trim() : "",
+                heroImageUrl: typeof cfg.heroImageUrl === "string" ? cfg.heroImageUrl.trim() : "",
+                heroTitle: typeof cfg.heroTitle === "string" && cfg.heroTitle.trim() ? cfg.heroTitle.trim() : "Featured Package",
+                heroSubtitle: typeof cfg.heroSubtitle === "string" ? cfg.heroSubtitle.trim() : "",
+                heroFeaturedServiceId: typeof cfg.heroFeaturedServiceId === "string" ? cfg.heroFeaturedServiceId.trim() : services[0].id,
+                openHour,
+                closeHour,
+                slotMinutes,
+                closedDays,
+                minAdvanceDays,
+                maxAdvanceDays,
+                allowAnyStylist: cfg.allowAnyStylist !== false,
+                stylists,
+                tileCategories: Array.isArray(cfg.tileCategories) && cfg.tileCategories.length > 0 ? cfg.tileCategories : [{ id: "hair", label: "Hair", icon: "✂️" }],
+                subCategories: Array.isArray(cfg.subCategories) ? cfg.subCategories : [{ id: "all", label: "All Services" }],
+                services
+            };
+        }
+
+        const CFG = normalizeConfig(SALON_CONFIG);
+
+        /* =========================================================================
+           3. STATE (Minimal UI preferences only; no personal data persisted)
+           ========================================================================= */
+        const PREF_KEY = "salon_booking_ui_pref_v1";
+        const $ = (id) => document.getElementById(id);
+
+        let selectedServiceIds = new Set(); // At most 1 of each service
+        let activeCat = "all";
+        let showAllServices = false;
+        let searchQuery = "";
+        let selectedDate = "";
+        let selectedTime = "";
+        let selectedStylist = CFG.allowAnyStylist ? "Any available" : CFG.stylists[0].name;
+        let customer = { name: "", phone: "", notes: "" };
+        let submittedAttempt = false;
+
+        /* =========================================================================
+           4. DATE, TIME & FORMATTING HELPERS
+           ========================================================================= */
+        function toISO(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+            const d = String(dateObj.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseISO(isoStr) {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return null;
+            const [y, m, d] = isoStr.split("-").map(Number);
+            const dt = new Date(y, m - 1, d);
+            if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+            return dt;
+        }
+
+        function addDaysISO(isoStr, days) {
+            const dt = parseISO(isoStr);
+            if (!dt) return "";
+            dt.setDate(dt.getDate() + days);
+            return toISO(dt);
+        }
+
+        function getTodayISO() {
+            return toISO(new Date());
+        }
+
+        function getMinSelectableDateISO() {
+            return addDaysISO(getTodayISO(), CFG.minAdvanceDays);
+        }
+
+        function getMaxSelectableDateISO() {
+            return addDaysISO(getTodayISO(), CFG.maxAdvanceDays);
+        }
+
+        function getDateValidationError(isoStr) {
+            if (!isoStr) return "Please select an appointment date.";
+            const dt = parseISO(isoStr);
+            if (!dt) return "Please choose a valid appointment date.";
+
+            const minISO = getMinSelectableDateISO();
+            const maxISO = getMaxSelectableDateISO();
+
+            if (isoStr < minISO) {
+                return CFG.minAdvanceDays > 0
+                    ? `Bookings require at least ${CFG.minAdvanceDays} day(s) notice.`
+                    : "Past dates cannot be selected.";
+            }
+            if (isoStr > maxISO) {
+                return `Please pick a date within the next ${CFG.maxAdvanceDays} days.`;
+            }
+            if (CFG.closedDays.includes(dt.getDay())) {
+                const dayName = dt.toLocaleDateString("en-US", { weekday: "long" });
+                return `The salon is closed on ${dayName}s. Please pick another date.`;
+            }
+            return "";
+        }
+
+        function generateTimeSlotsForDate(isoStr) {
+            if (getDateValidationError(isoStr)) return [];
+
+            const now = new Date();
+            const todayStr = toISO(now);
+            const isToday = isoStr === todayStr;
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+            const slots = [];
+            const startTotal = CFG.openHour * 60;
+            const endTotal = CFG.closeHour * 60;
+
+            for (let mins = startTotal; mins + CFG.slotMinutes <= endTotal; mins += CFG.slotMinutes) {
+                if (isToday && mins <= currentMinutes) continue;
+                const h = Math.floor(mins / 60);
+                const m = mins % 60;
+                const period = h >= 12 ? "PM" : "AM";
+                const h12 = h % 12 || 12;
+                const label = `${h12}:${String(m).padStart(2, "0")} ${period}`;
+                slots.push({ value: label, mins });
+            }
+            return slots;
+        }
+
+        function formatMoney(amount) {
+            return `${CFG.currency} ${Number(amount || 0).toLocaleString()}`;
+        }
+
+        function formatDuration(mins) {
+            const total = Number(mins || 0);
+            if (total <= 0) return "0 min";
+            if (total < 60) return `${total} min`;
+            const h = Math.floor(total / 60);
+            const m = total % 60;
+            return m === 0 ? `${h} hr` : `${h}h ${m}m`;
+        }
+
+        function formatHourLabel(hour24) {
+            const period = hour24 >= 12 ? "PM" : "AM";
+            const h12 = hour24 % 12 || 12;
+            return `${h12}:00 ${period}`;
+        }
+
+        function formatDateReadable(isoStr) {
+            const dt = parseISO(isoStr);
+            if (!dt) return "";
+            return dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+        }
+
+        function getSelectedServicesList() {
+            return CFG.services.filter(s => selectedServiceIds.has(s.id));
+        }
+
+        function getSubtotal() {
+            return getSelectedServicesList().reduce((sum, s) => sum + s.price, 0);
+        }
+
+        function getTotalDuration() {
+            return getSelectedServicesList().reduce((sum, s) => sum + s.duration, 0);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const el = $("toast");
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+        }
+
+        /* =========================================================================
+           5. LIGHTWEIGHT PREFERENCE STORAGE (NO CUSTOMER PII)
+           ========================================================================= */
+        function loadPreferences() {
+            try {
+                const raw = localStorage.getItem(PREF_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (typeof parsed.activeCat === "string") activeCat = parsed.activeCat;
+                if (typeof parsed.showAllServices === "boolean") showAllServices = parsed.showAllServices;
+            } catch (e) {
+                // Ignore storage errors in restricted/private browsing contexts
+            }
+        }
+
+        function savePreferences() {
+            try {
+                localStorage.setItem(PREF_KEY, JSON.stringify({
+                    activeCat,
+                    showAllServices
+                }));
+            } catch (e) {
+                // Ignore storage errors
+            }
+        }
+
+        function pickInitialValidDateAndTime() {
+            const maxDays = Math.min(CFG.maxAdvanceDays, 21);
+            for (let offset = CFG.minAdvanceDays; offset <= maxDays; offset++) {
+                const candidate = addDaysISO(getTodayISO(), offset);
+                if (!getDateValidationError(candidate)) {
+                    const slots = generateTimeSlotsForDate(candidate);
+                    if (slots.length > 0) {
+                        selectedDate = candidate;
+                        selectedTime = slots[0].value;
+                        return;
+                    }
+                }
+            }
+            const fallback = getMinSelectableDateISO();
+            selectedDate = getDateValidationError(fallback) ? "" : fallback;
+            selectedTime = "";
+        }
+
+        function syncTimeForCurrentDate() {
+            const slots = generateTimeSlotsForDate(selectedDate);
+            if (!slots.some(s => s.value === selectedTime)) {
+                selectedTime = slots.length > 0 ? slots[0].value : "";
+            }
+        }
+
+        /* =========================================================================
+           6. SAFE DOM RENDERERS
+           ========================================================================= */
+        function applySalonBranding() {
+            document.title = `${CFG.salonName} — Salon Booking Request`;
+            $("salonNameHeading").textContent = CFG.salonName;
+            $("salonTagline").textContent = CFG.tagline || CFG.salonDescription;
+            $("salonSubdesc").textContent = CFG.salonDescription || "Request an appointment via Telegram";
+            $("locationPill").textContent = CFG.address ? `📍 ${CFG.address}` : "📍 Addis Ababa";
+            $("hoursBadge").textContent = `Open ${formatHourLabel(CFG.openHour)}–${formatHourLabel(CFG.closeHour)}`;
+
+            if (CFG.logoUrl) {
+                const img = $("brandLogoImg");
+                img.src = CFG.logoUrl;
+                img.alt = `${CFG.salonName} logo`;
+                img.style.display = "block";
+                img.onerror = () => {
+                    img.style.display = "none";
+                    $("brandLogoSvg").style.display = "block";
+                };
+                $("brandLogoSvg").style.display = "none";
+            }
+
+            const featured = CFG.services.find(s => s.id === CFG.heroFeaturedServiceId) || CFG.services[0];
+            $("heroTitle").textContent = CFG.heroTitle.replace(/\\n/g, "\n");
+            $("heroPrice").textContent = `From ${formatMoney(featured.price)}`;
+            $("heroSub").textContent = CFG.heroSubtitle || featured.desc;
+
+            if (CFG.heroImageUrl) {
+                const box = $("heroArtBox");
+                box.textContent = "";
+                const heroImg = document.createElement("img");
+                heroImg.src = CFG.heroImageUrl;
+                heroImg.alt = CFG.heroTitle;
+                heroImg.onerror = () => {
+                    box.textContent = "";
+                    const em = document.createElement("span");
+                    em.textContent = featured.emoji;
+                    const lbl = document.createElement("small");
+                    lbl.textContent = "Featured";
+                    box.append(em, lbl);
+                };
+                box.appendChild(heroImg);
+            }
+
+            if (CFG.whatsappNumber) {
+                $("waBtn").style.display = "flex";
+                $("actionBtnGrid").classList.add("has-whatsapp");
+            } else {
+                $("waBtn").style.display = "none";
+                $("actionBtnGrid").classList.remove("has-whatsapp");
+            }
+
+            const closedNames = CFG.closedDays.map(d => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d]);
+            const footerParts = [CFG.salonName];
+            if (CFG.address) footerParts.push(CFG.address);
+            if (CFG.phone) footerParts.push(`Tel: ${CFG.phone}`);
+            footerParts.push(`Hours: ${formatHourLabel(CFG.openHour)}–${formatHourLabel(CFG.closeHour)}`);
+            if (closedNames.length > 0) footerParts.push(`Closed: ${closedNames.join(", ")}`);
+            $("salonFooter").textContent = footerParts.join(" · ");
+        }
+
+        function renderCategories() {
+            const grid = $("catGrid");
+            grid.textContent = "";
+
+            CFG.tileCategories.forEach(cat => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `cat-tile${activeCat === cat.id ? " active" : ""}`;
+                btn.setAttribute("aria-pressed", String(activeCat === cat.id));
+
+                const ico = document.createElement("span");
+                ico.className = "cat-ico";
+                ico.setAttribute("aria-hidden", "true");
+                ico.textContent = cat.icon;
+
+                const lbl = document.createElement("span");
+                lbl.textContent = cat.label;
+
+                btn.append(ico, lbl);
+                btn.addEventListener("click", () => {
+                    activeCat = cat.id;
+                    showAllServices = true;
+                    savePreferences();
+                    renderCategories();
+                    renderServices();
+                });
+                grid.appendChild(btn);
+            });
+
+            const sub = $("catsSub");
+            sub.textContent = "";
+
+            CFG.subCategories.forEach(cat => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `cat-pill${activeCat === cat.id ? " active" : ""}`;
+                btn.setAttribute("aria-pressed", String(activeCat === cat.id));
+                btn.textContent = cat.label;
+                btn.addEventListener("click", () => {
+                    activeCat = cat.id;
+                    showAllServices = true;
+                    savePreferences();
+                    renderCategories();
+                    renderServices();
+                });
+                sub.appendChild(btn);
+            });
+        }
+
+        function renderServices() {
+            const q = searchQuery.trim().toLowerCase();
+            let list = CFG.services.filter(s => {
+                const catOk = activeCat === "all" || s.cat === activeCat;
+                const searchOk = !q ||
+                    s.name.toLowerCase().includes(q) ||
+                    s.subtitle.toLowerCase().includes(q) ||
+                    s.desc.toLowerCase().includes(q);
+                return catOk && searchOk;
+            });
+
+            const heading = $("servicesHeading");
+            const viewAll = $("viewAllBtn");
+
+            if (activeCat === "all" && !showAllServices && !q) {
+                list = list.slice(0, 6);
+                heading.textContent = "Popular Salon Services";
+                viewAll.textContent = `View All (${CFG.services.length}) →`;
+            } else {
+                const matchedCat = [...CFG.tileCategories, ...CFG.subCategories].find(c => c.id === activeCat);
+                heading.textContent = q ? `Matching Services (${list.length})` : (matchedCat ? matchedCat.label : "All Services");
+                viewAll.textContent = (activeCat === "all" && !q) ? "Show Top 6" : "All Services →";
+            }
+
+            const container = $("services");
+            container.textContent = "";
+
+            if (list.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "empty-state-box";
+                empty.textContent = "No services match your filter. Try another category or clear your search.";
+                container.appendChild(empty);
+                return;
+            }
+
+            list.forEach(svc => {
+                const isPicked = selectedServiceIds.has(svc.id);
+
+                const card = document.createElement("article");
+                card.className = `svc${isPicked ? " selected-card" : ""}`;
+
+                const visual = document.createElement("div");
+                visual.className = "svc-visual";
+
+                const durBadge = document.createElement("span");
+                durBadge.className = "svc-dur-badge";
+                durBadge.textContent = formatDuration(svc.duration);
+
+                const emojiEl = document.createElement("div");
+                emojiEl.className = "svc-emoji";
+                emojiEl.setAttribute("aria-hidden", "true");
+                emojiEl.textContent = svc.emoji;
+
+                visual.append(durBadge, emojiEl);
+
+                if (svc.tag) {
+                    const tagEl = document.createElement("span");
+                    tagEl.className = "svc-tag";
+                    tagEl.textContent = svc.tag;
+                    visual.appendChild(tagEl);
+                }
+
+                const body = document.createElement("div");
+                body.className = "svc-body";
+
+                const nameEl = document.createElement("div");
+                nameEl.className = "svc-name";
+                nameEl.textContent = svc.name;
+                body.appendChild(nameEl);
+
+                if (svc.subtitle) {
+                    const subEl = document.createElement("div");
+                    subEl.className = "svc-amh";
+                    subEl.textContent = svc.subtitle;
+                    body.appendChild(subEl);
+                }
+
+                const descEl = document.createElement("div");
+                descEl.className = "svc-desc";
+                descEl.textContent = svc.desc;
+                body.appendChild(descEl);
+
+                const foot = document.createElement("div");
+                foot.className = "svc-foot";
+
+                const priceEl = document.createElement("span");
+                priceEl.className = "price";
+                priceEl.textContent = formatMoney(svc.price);
+
+                const pickBtn = document.createElement("button");
+                pickBtn.type = "button";
+                pickBtn.className = `pick-btn${isPicked ? " picked" : ""}`;
+                pickBtn.setAttribute("aria-pressed", String(isPicked));
+                pickBtn.textContent = isPicked ? "✓ Selected" : "+ Select";
+                pickBtn.addEventListener("click", () => toggleServiceSelection(svc.id));
+
+                foot.append(priceEl, pickBtn);
+                body.appendChild(foot);
+                card.append(visual, body);
+                container.appendChild(card);
+            });
+        }
+
+        function toggleServiceSelection(serviceId) {
+            const svc = CFG.services.find(s => s.id === serviceId);
+            if (!svc) return;
+
+            if (selectedServiceIds.has(serviceId)) {
+                selectedServiceIds.delete(serviceId);
+                showToast(`Removed ${svc.name}`);
+            } else {
+                selectedServiceIds.add(serviceId);
+                showToast(`Selected ${svc.name}`);
+            }
+
+            renderServices();
+            renderCart();
+            updateBookingUIState();
+        }
+
+        function renderQuickBooking() {
+            const pillsWrap = $("datePills");
+            pillsWrap.textContent = "";
+
+            const today = getTodayISO();
+            for (let i = 0; i < 4; i++) {
+                const iso = addDaysISO(today, i);
+                const dt = parseISO(iso);
+                const isClosed = Boolean(getDateValidationError(iso));
+                const isActive = selectedDate === iso;
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `date-pill${isActive ? " active" : ""}${isClosed ? " closed-day" : ""}`;
+                btn.disabled = isClosed;
+
+                const topLine = document.createTextNode(i === 0 ? "Today" : dt.toLocaleDateString("en-US", { weekday: "short" }));
+                const strong = document.createElement("strong");
+                strong.textContent = dt.toLocaleDateString("en-US", { day: "numeric", month: "short" });
+
+                btn.append(topLine, strong);
+                btn.addEventListener("click", () => {
+                    const err = getDateValidationError(iso);
+                    if (err) {
+                        showToast(err);
+                        return;
+                    }
+                    selectedDate = iso;
+                    $("dateInput").value = iso;
+                    syncTimeForCurrentDate();
+                    renderQuickBooking();
+                    renderTimeSlots();
+                    updateBookingUIState();
+                });
+                pillsWrap.appendChild(btn);
+            }
+
+            const calBtn = document.createElement("button");
+            calBtn.type = "button";
+            calBtn.className = "cal-trigger";
+            calBtn.title = "Open full date & time picker";
+            calBtn.setAttribute("aria-label", "Open full date and time picker");
+            calBtn.textContent = "📅";
+            calBtn.addEventListener("click", () => openSheet("dateInput"));
+            pillsWrap.appendChild(calBtn);
+
+            const quickTimesWrap = $("quickTimes");
+            quickTimesWrap.textContent = "";
+            const availableSlots = generateTimeSlotsForDate(selectedDate);
+            const availableSet = new Set(availableSlots.map(s => s.value));
+            const presetTimes = ["9:00 AM", "11:00 AM", "2:00 PM", "4:00 PM"];
+
+            presetTimes.forEach(t => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                const isAvailable = availableSet.has(t);
+                const isSelected = selectedTime === t && isAvailable;
+                btn.className = `q-time${isSelected ? " active" : ""}`;
+                btn.disabled = !isAvailable;
+                btn.textContent = t;
+                btn.addEventListener("click", () => {
+                    if (!isAvailable) return;
+                    selectedTime = t;
+                    renderQuickBooking();
+                    renderTimeSlots();
+                    updateBookingUIState();
+                    showToast(`Preferred time: ${t}`);
+                });
+                quickTimesWrap.appendChild(btn);
+            });
+        }
+
+        function renderTimeSlots() {
+            const dateErr = getDateValidationError(selectedDate);
+            const slots = dateErr ? [] : generateTimeSlotsForDate(selectedDate);
+            const timesWrap = $("times");
+            const hintEl = $("timeHint");
+
+            timesWrap.textContent = "";
+            $("dateInput").classList.toggle("invalid", Boolean(dateErr && (submittedAttempt || Boolean(selectedDate))));
+
+            if (dateErr) {
+                hintEl.textContent = dateErr;
+                hintEl.className = "time-hint error-text";
+                return;
+            }
+
+            if (slots.length === 0) {
+                hintEl.textContent = "No remaining time slots today within opening hours. Please pick another date.";
+                hintEl.className = "time-hint error-text";
+                return;
+            }
+
+            slots.forEach(slot => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                const isSelected = selectedTime === slot.value;
+                btn.className = `time${isSelected ? " selected" : ""}`;
+                btn.setAttribute("aria-pressed", String(isSelected));
+                btn.textContent = slot.value;
+                btn.addEventListener("click", () => {
+                    selectedTime = slot.value;
+                    renderTimeSlots();
+                    renderQuickBooking();
+                    updateBookingUIState();
+                });
+                timesWrap.appendChild(btn);
+            });
+
+            if (selectedTime) {
+                hintEl.textContent = `Preferred slot: ${formatDateReadable(selectedDate)} at ${selectedTime} (preference only, not live availability).`;
+                hintEl.className = "time-hint";
+            } else {
+                hintEl.textContent = `Select a preferred time (${CFG.slotMinutes}-min intervals, ${formatHourLabel(CFG.openHour)}–${formatHourLabel(CFG.closeHour)}).`;
+                hintEl.className = "time-hint";
+            }
+        }
+
+        function renderStylists() {
+            const wrap = $("stylists");
+            wrap.textContent = "";
+
+            const options = [];
+            if (CFG.allowAnyStylist) {
+                options.push({ name: "Any available", role: "First available stylist", emoji: "✨" });
+            }
+            CFG.stylists.forEach(st => options.push(st));
+
+            if (!options.some(o => o.name === selectedStylist)) {
+                selectedStylist = options[0].name;
+            }
+
+            options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                const isActive = selectedStylist === opt.name;
+                btn.className = `stylist${isActive ? " selected" : ""}`;
+                btn.setAttribute("aria-pressed", String(isActive));
+                btn.textContent = opt.name;
+                btn.addEventListener("click", () => {
+                    selectedStylist = opt.name;
+                    updateSpotlightStylist(opt);
+                    renderStylists();
+                    updateBookingUIState();
+                });
+                wrap.appendChild(btn);
+            });
+
+            const currentObj = options.find(o => o.name === selectedStylist) || CFG.stylists[0];
+            updateSpotlightStylist(currentObj);
+        }
+
+        function updateSpotlightStylist(stylistObj) {
+            const displayStylist = stylistObj && stylistObj.name !== "Any available"
+                ? stylistObj
+                : CFG.stylists[0];
+            $("spotStylistEmoji").textContent = displayStylist.emoji;
+            $("spotStylistName").textContent = selectedStylist === "Any available"
+                ? "Any Available Stylist"
+                : displayStylist.name;
+            $("spotStylistRole").textContent = selectedStylist === "Any available"
+                ? `Or choose ${displayStylist.name} (${displayStylist.role})`
+                : displayStylist.role;
+        }
+
+        function renderCart() {
+            const list = getSelectedServicesList();
+            const count = list.length;
+            $("barCount").textContent = String(count);
+            $("notifDot").style.display = count > 0 ? "block" : "none";
+
+            const cartEl = $("cartList");
+            cartEl.textContent = "";
+
+            if (count === 0) {
+                const empty = document.createElement("div");
+                empty.className = "empty-cart";
+                empty.textContent = "No services selected yet. Choose at least one service from the menu to request an appointment.";
+                cartEl.appendChild(empty);
+                return;
+            }
+
+            list.forEach(svc => {
+                const row = document.createElement("div");
+                row.className = "line";
+
+                const em = document.createElement("div");
+                em.className = "line-emoji";
+                em.setAttribute("aria-hidden", "true");
+                em.textContent = svc.emoji;
+
+                const info = document.createElement("div");
+                const title = document.createElement("div");
+                title.className = "line-name";
+                title.textContent = svc.name;
+                const meta = document.createElement("div");
+                meta.className = "line-meta";
+                meta.textContent = `${formatDuration(svc.duration)} · 1 session`;
+                info.append(title, meta);
+
+                const remBtn = document.createElement("button");
+                remBtn.type = "button";
+                remBtn.className = "remove-chip";
+                remBtn.textContent = "Remove";
+                remBtn.addEventListener("click", () => toggleServiceSelection(svc.id));
+
+                const priceEl = document.createElement("div");
+                priceEl.className = "line-total";
+                priceEl.textContent = formatMoney(svc.price);
+
+                row.append(em, info, remBtn, priceEl);
+                cartEl.appendChild(row);
+            });
+        }
+
+        function validateBookingForm() {
+            const errors = [];
+            const list = getSelectedServicesList();
+            if (list.length === 0) {
+                errors.push("Select at least one service.");
+            }
+
+            const dateErr = getDateValidationError(selectedDate);
+            if (dateErr) {
+                errors.push(dateErr);
+            }
+
+            const validSlots = dateErr ? [] : generateTimeSlotsForDate(selectedDate);
+            if (!selectedTime || !validSlots.some(s => s.value === selectedTime)) {
+                errors.push("Select an available appointment time within opening hours.");
+            }
+
+            const cleanName = customer.name.trim();
+            if (!cleanName || cleanName.length < 2) {
+                errors.push("Enter your full name.");
+            }
+
+            const cleanPhone = customer.phone.trim();
+            const digitsOnly = cleanPhone.replace(/\D/g, "");
+            if (!cleanPhone || digitsOnly.length < 7) {
+                errors.push("Enter a valid phone number.");
+            }
+
+            return {
+                isValid: errors.length === 0,
+                errors,
+                hasService: list.length > 0,
+                hasSlot: !dateErr && Boolean(selectedTime) && validSlots.some(s => s.value === selectedTime),
+                hasCustomer: cleanName.length >= 2 && digitsOnly.length >= 7
+            };
+        }
+
+        function renderProgress(status) {
+            const steps = [
+                { label: "1. Service", done: status.hasService },
+                { label: "2. Time", done: status.hasSlot },
+                { label: "3. Info", done: status.hasCustomer },
+                { label: "4. Review", done: status.isValid }
+            ];
+            const bar = $("progressBar");
+            bar.textContent = "";
+            steps.forEach(st => {
+                const item = document.createElement("div");
+                item.className = `prog-step${st.done ? " done" : ""}`;
+                const line = document.createElement("div");
+                line.className = "bar";
+                const lbl = document.createElement("span");
+                lbl.textContent = st.label;
+                item.append(line, lbl);
+                bar.appendChild(item);
+            });
+        }
+
+        function renderSummary(status) {
+            const list = getSelectedServicesList();
+            const serviceNames = list.length > 0 ? list.map(s => s.name).join(", ") : "None selected";
+            const whenText = (selectedDate && selectedTime)
+                ? `${formatDateReadable(selectedDate)} · ${selectedTime}`
+                : "Not selected";
+
+            const sumEl = $("summary");
+            sumEl.textContent = "";
+
+            const rows = [
+                ["Services", serviceNames],
+                ["Est. Duration", formatDuration(getTotalDuration())],
+                ["Preferred Time", whenText],
+                ["Stylist", selectedStylist],
+                ["Client", customer.name.trim() ? `${customer.name.trim()} (${customer.phone.trim() || "no phone"})` : "Not entered"]
+            ];
+
+            rows.forEach(([k, v]) => {
+                const r = document.createElement("div");
+                r.className = "summary-row";
+                const kSpan = document.createElement("span");
+                kSpan.textContent = k;
+                const vSpan = document.createElement("span");
+                vSpan.textContent = v;
+                r.append(kSpan, vSpan);
+                sumEl.appendChild(r);
+            });
+
+            const totalRow = document.createElement("div");
+            totalRow.className = "summary-row total";
+            const tLabel = document.createElement("span");
+            tLabel.textContent = "Estimated Total";
+            const tVal = document.createElement("span");
+            tVal.textContent = formatMoney(getSubtotal());
+            totalRow.append(tLabel, tVal);
+            sumEl.appendChild(totalRow);
+
+            const banner = $("validationBanner");
+            if (submittedAttempt && !status.isValid) {
+                banner.textContent = status.errors.join(" ");
+                banner.classList.add("show");
+            } else {
+                banner.textContent = "";
+                banner.classList.remove("show");
+            }
+
+            const nameInvalid = submittedAttempt && customer.name.trim().length < 2;
+            const phoneInvalid = submittedAttempt && customer.phone.replace(/\D/g, "").length < 7;
+            $("custName").classList.toggle("invalid", nameInvalid);
+            $("custPhone").classList.toggle("invalid", phoneInvalid);
+        }
+
+        function updateBookingUIState() {
+            const status = validateBookingForm();
+            renderProgress(status);
+            renderSummary(status);
+        }
+
+        /* =========================================================================
+           7. TELEGRAM BOOKING MESSAGE & SUBMISSION
+           ========================================================================= */
+        function buildBookingRequestMessage() {
+            const list = getSelectedServicesList();
+            const serviceLines = list.map(s =>
+                `- ${s.name} (${formatDuration(s.duration)} — ${formatMoney(s.price)})`
+            ).join("\n");
+
+            const lines = [
+                `Booking Request — ${CFG.salonName}`,
+                `Status: Request only (awaiting salon confirmation)`,
+                ``,
+                `Customer Name: ${customer.name.trim()}`,
+                `Phone Number: ${customer.phone.trim()}`,
+                `Services:`,
+                serviceLines,
+                `Estimated Total: ${formatMoney(getSubtotal())} (${formatDuration(getTotalDuration())})`,
+                `Preferred Stylist: ${selectedStylist}`,
+                `Preferred Date: ${formatDateReadable(selectedDate)}`,
+                `Preferred Time: ${selectedTime}`
+            ];
+
+            const cleanNotes = customer.notes.trim();
+            if (cleanNotes) {
+                lines.push(`Additional Notes: ${cleanNotes}`);
+            }
+
+            lines.push(``, `Please press SEND in Telegram to submit this request.`);
+            return lines.join("\n");
+        }
+
+        function showFallbackMessage(message) {
+            const box = $("fallbackBox");
+            $("fallbackText").value = message;
+            box.classList.add("show");
+        }
+
+        function handleSubmitRequest(channel) {
+            submittedAttempt = true;
+            const status = validateBookingForm();
+            updateBookingUIState();
+
+            if (!status.isValid) {
+                showToast(status.errors[0]);
+                return;
+            }
+
+            const message = buildBookingRequestMessage();
+            const encoded = encodeURIComponent(message);
+
+            if (channel === "telegram") {
+                if (!CFG.telegramUsername) {
+                    showFallbackMessage(message);
+                    showToast("Salon Telegram username is not configured. Copy the message below.");
+                    return;
+                }
+
+                const tgUrl = `https://t.me/${encodeURIComponent(CFG.telegramUsername)}?text=${encoded}`;
+                const opened = window.open(tgUrl, "_blank", "noopener,noreferrer");
+
+                if (!opened) {
+                    showFallbackMessage(message);
+                    showToast("Pop-up blocked or Telegram unavailable. Copy your request below.");
+                } else {
+                    $("fallbackBox").classList.remove("show");
+                    showToast("Telegram opened. Press SEND in Telegram—your booking is requested, not confirmed yet.");
+                }
+                return;
+            }
+
+            if (channel === "whatsapp" && CFG.whatsappNumber) {
+                const waUrl = `https://wa.me/${CFG.whatsappNumber}?text=${encoded}`;
+                const opened = window.open(waUrl, "_blank", "noopener,noreferrer");
+                if (!opened) {
+                    showFallbackMessage(message);
+                    showToast("Unable to open WhatsApp. Copy your request below.");
+                } else {
+                    showToast("WhatsApp opened. Press SEND to submit your booking request.");
+                }
+            }
+        }
+
+        function openSheet(focusFieldId) {
+            $("sheet").classList.add("open");
+            renderCart();
+            renderTimeSlots();
+            renderStylists();
+            updateBookingUIState();
+            if (focusFieldId && $(focusFieldId)) {
+                setTimeout(() => $(focusFieldId).focus(), 120);
+            }
+        }
+
+        function closeSheet() {
+            $("sheet").classList.remove("open");
+        }
+
+        /* =========================================================================
+           8. INITIALIZATION & EVENT LISTENERS
+           ========================================================================= */
+        function initApp() {
+            loadPreferences();
+            pickInitialValidDateAndTime();
+
+            applySalonBranding();
+
+            const dateInput = $("dateInput");
+            dateInput.min = getMinSelectableDateISO();
+            dateInput.max = getMaxSelectableDateISO();
+            dateInput.value = selectedDate;
+
+            renderCategories();
+            renderServices();
+            renderQuickBooking();
+            renderTimeSlots();
+            renderStylists();
+            renderCart();
+            updateBookingUIState();
+
+            $("menuBtn").addEventListener("click", () => {
+                activeCat = "all";
+                showAllServices = true;
+                searchQuery = "";
+                $("searchInput").value = "";
+                savePreferences();
+                renderCategories();
+                renderServices();
+                $("services").scrollIntoView({ behavior: "smooth" });
+            });
+
+            $("notifBtn").addEventListener("click", () => openSheet());
+            $("openSheet").addEventListener("click", () => openSheet());
+
+            $("searchInput").addEventListener("input", (e) => {
+                searchQuery = e.target.value;
+                renderServices();
+            });
+
+            $("heroBookBridal").addEventListener("click", () => {
+                const target = CFG.services.find(s => s.id === CFG.heroFeaturedServiceId) || CFG.services[0];
+                if (target) {
+                    selectedServiceIds.add(target.id);
+                    renderServices();
+                    renderCart();
+                }
+                openSheet("custName");
+            });
+
+            $("viewAllBtn").addEventListener("click", () => {
+                if (activeCat !== "all" || searchQuery) {
+                    activeCat = "all";
+                    searchQuery = "";
+                    $("searchInput").value = "";
+                    showAllServices = true;
+                } else {
+                    showAllServices = !showAllServices;
+                }
+                savePreferences();
+                renderCategories();
+                renderServices();
+            });
+
+            document.querySelectorAll("[data-close]").forEach(el => {
+                el.addEventListener("click", closeSheet);
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && $("sheet").classList.contains("open")) {
+                    closeSheet();
+                }
+            });
+
+            dateInput.addEventListener("change", (e) => {
+                selectedDate = e.target.value;
+                syncTimeForCurrentDate();
+                renderQuickBooking();
+                renderTimeSlots();
+                updateBookingUIState();
+            });
+
+            $("custName").addEventListener("input", (e) => {
+                customer.name = e.target.value;
+                const firstWord = customer.name.trim().split(/\s+/)[0];
+                $("greetingTitle").textContent = firstWord ? `Selam, ${firstWord} 👋` : "Selam, Welcome 👋";
+                updateBookingUIState();
+            });
+
+            $("custPhone").addEventListener("input", (e) => {
+                customer.phone = e.target.value;
+                updateBookingUIState();
+            });
+
+            $("custNotes").addEventListener("input", (e) => {
+                customer.notes = e.target.value;
+            });
+
+            $("tgBtn").addEventListener("click", () => handleSubmitRequest("telegram"));
+            $("waBtn").addEventListener("click", () => handleSubmitRequest("whatsapp"));
+
+            $("copyFallbackBtn").addEventListener("click", async () => {
+                const text = $("fallbackText").value;
+                if (!text) return;
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showToast("Booking request copied to clipboard.");
+                } catch (e) {
+                    $("fallbackText").select();
+                    showToast("Select and copy the text in the box.");
+                }
+            });
+
+            $("clearBtn").addEventListener("click", () => {
+                selectedServiceIds.clear();
+                customer = { name: "", phone: "", notes: "" };
+                submittedAttempt = false;
+                $("custName").value = "";
+                $("custPhone").value = "";
+                $("custNotes").value = "";
+                $("fallbackBox").classList.remove("show");
+                pickInitialValidDateAndTime();
+                dateInput.value = selectedDate;
+                renderServices();
+                renderCart();
+                renderQuickBooking();
+                renderTimeSlots();
+                updateBookingUIState();
+                showToast("Booking selection cleared.");
+            });
+
+            document.querySelectorAll(".nav-item").forEach(item => {
+                item.addEventListener("click", () => {
+                    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+                    item.classList.add("active");
+                    const tab = item.dataset.nav;
+                    if (tab === "bookings") {
+                        openSheet();
+                    } else if (tab === "services") {
+                        activeCat = "all";
+                        showAllServices = true;
+                        savePreferences();
+                        renderCategories();
+                        renderServices();
+                        $("services").scrollIntoView({ behavior: "smooth" });
+                    } else if (tab === "offers") {
+                        const bridalCat = CFG.tileCategories.find(c => c.id === "bridal");
+                        if (bridalCat) {
+                            activeCat = bridalCat.id;
+                            showAllServices = true;
+                            savePreferences();
+                            renderCategories();
+                            renderServices();
+                        }
+                        $("services").scrollIntoView({ behavior: "smooth" });
+                    } else if (tab === "profile") {
+                        openSheet("custName");
+                    } else {
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                });
+            });
+        }
+
+        initApp();
+    </script>
+</body>
+
+</html><!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zema & Gold — Addis Luxury Hair, Shuruba & Bridal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #13090f;
+            --bg-elevated: #1d0f17;
+            --card: #26141e;
+            --card-soft: #311a27;
+            --ink: #fff7fb;
+            --muted: #b997a8;
+            --rose: #d9437a;
+            --rose-bright: #f45b93;
+            --rose-glow: rgba(217, 67, 122, 0.36);
+            --gold: #ecc07c;
+            --gold-dark: #b68038;
+            --emerald: #22c55e;
+            --line: rgba(255, 224, 238, 0.09);
+            --line-strong: rgba(255, 224, 238, 0.18);
+            --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 50% 0%, #311525 0%, var(--bg) 52%);
+            color: var(--ink);
+            padding-bottom: 98px;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .app-shell {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* ===== Topbar ===== */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 18px;
+            background: rgba(19, 9, 15, 0.88);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .icon-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: var(--bg-elevated);
+            color: var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            position: relative;
+        }
+
+        .badge-dot {
+            position: absolute;
+            top: 7px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--rose-bright);
+            box-shadow: 0 0 8px var(--rose-bright);
+        }
+
+        .brand-center {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .brand-center h1 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1;
+            color: var(--ink);
+            letter-spacing: 0.2px;
+        }
+
+        .brand-center p {
+            margin: 2px 0 0;
+            font-size: 9.5px;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        /* ===== Greeting + Search ===== */
+        .greeting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 18px 10px;
+        }
+
+        .greeting-row h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .greeting-row p {
+            margin: 3px 0 0;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .loc-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: var(--card);
+            border: 1px solid rgba(236, 192, 124, 0.28);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .search-wrap {
+            padding: 0 18px 14px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--card);
+            border: 1px solid var(--line-strong);
+            border-radius: 14px;
+            padding: 10px 14px;
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--ink);
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .search-box input::placeholder {
+            color: var(--muted);
+        }
+
+        /* ===== Hero Banner ===== */
+        .hero-banner {
+            margin: 0 18px 16px;
+            padding: 17px;
+            border-radius: 22px;
+            background: linear-gradient(130deg, #42192e 0%, #632343 52%, #29101d 100%);
+            border: 1px solid rgba(236, 192, 124, 0.34);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .hero-art {
+            width: 82px;
+            height: 98px;
+            border-radius: 16px;
+            background: linear-gradient(155deg, rgba(244, 91, 147, 0.28), rgba(236, 192, 124, 0.16));
+            border: 1px solid rgba(236, 192, 124, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .hero-art span:first-child {
+            font-size: 40px;
+            line-height: 1;
+        }
+
+        .hero-art small {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .hero-title {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-style: italic;
+            font-size: 23px;
+            line-height: 1.02;
+            margin: 0;
+            color: #fff0e2;
+        }
+
+        .price-seal {
+            background: radial-gradient(circle at 30% 30%, #f8d79e, var(--gold-dark));
+            color: #210f04;
+            border-radius: 50%;
+            width: 58px;
+            height: 58px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            line-height: 1.05;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            flex-shrink: 0;
+            border: 1.5px dashed rgba(33, 15, 4, 0.35);
+        }
+
+        .price-seal span {
+            font-size: 8px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .price-seal strong {
+            font-size: 11px;
+        }
+
+        .hero-sub {
+            margin: 6px 0 11px;
+            font-size: 11px;
+            color: #f4d0e2;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            color: #fff;
+            font-size: 11.5px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px var(--rose-glow);
+        }
+
+        /* ===== 4-Tile Category Grid + Sub Pills ===== */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 9px;
+            padding: 0 18px 12px;
+        }
+
+        .cat-tile {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 11px 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            transition: all 0.2s ease;
+        }
+
+        .cat-tile .cat-ico {
+            font-size: 21px;
+            line-height: 1;
+        }
+
+        .cat-tile span {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .cat-tile.active {
+            background: linear-gradient(180deg, rgba(217, 67, 122, 0.6), rgba(145, 34, 77, 0.72));
+            border-color: var(--rose-bright);
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(217, 67, 122, 0.3);
+        }
+
+        .cats-sub {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 0 18px 14px;
+            scrollbar-width: none;
+        }
+
+        .cats-sub::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-pill {
+            flex: 0 0 auto;
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--bg-elevated);
+            color: var(--muted);
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .cat-pill.active {
+            background: var(--rose);
+            border-color: var(--rose);
+            color: #fff;
+        }
+
+        /* ===== Section Header ===== */
+        .sec-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 18px 11px;
+        }
+
+        .sec-head h3 {
+            margin: 0;
+            font-size: 15.5px;
+            font-weight: 700;
+        }
+
+        .sec-link {
+            background: none;
+            border: none;
+            color: var(--rose-bright);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 0;
+        }
+
+        /* ===== Services Grid ===== */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 0 18px 20px;
+        }
+
+        .svc {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+            transition: transform 0.18s ease, border-color 0.2s ease;
+        }
+
+        .svc.selected-card {
+            border-color: var(--rose-bright);
+            box-shadow: 0 8px 22px rgba(217, 67, 122, 0.28);
+        }
+
+        .svc-visual {
+            height: 108px;
+            position: relative;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(160deg, #3e1c2f 0%, #210f19 100%);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .svc-emoji {
+            font-size: 42px;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+        }
+
+        .svc-tag {
+            position: absolute;
+            bottom: 8px;
+            left: 9px;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: rgba(236, 192, 124, 0.16);
+            border: 1px solid rgba(236, 192, 124, 0.35);
+            color: var(--gold);
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .svc-dur-badge {
+            position: absolute;
+            top: 9px;
+            left: 9px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(19, 9, 15, 0.76);
+            border: 1px solid var(--line);
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .fav-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: rgba(19, 9, 15, 0.7);
+            color: var(--ink);
+            font-size: 13px;
+            display: grid;
+            place-items: center;
+        }
+
+        .fav-btn.liked {
+            color: var(--rose-bright);
+            border-color: var(--rose-bright);
+        }
+
+        .svc-body {
+            padding: 11px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .svc-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.25;
+        }
+
+        .svc-amh {
+            font-size: 10.5px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 1px;
+        }
+
+        .svc-desc {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+            line-height: 1.35;
+            min-height: 29px;
+        }
+
+        .svc-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        .price {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .pick-btn {
+            padding: 6px 11px;
+            border-radius: 999px;
+            border: 1px solid var(--rose-bright);
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 0 3px 10px var(--rose-glow);
+            white-space: nowrap;
+        }
+
+        .pick-btn.picked {
+            background: rgba(34, 197, 94, 0.16);
+            border-color: var(--emerald);
+            color: #86efac;
+            box-shadow: none;
+        }
+
+        /* ===== Quick Date & Time + Stylist Spotlight ===== */
+        .quick-card {
+            margin: 0 18px 14px;
+            padding: 15px;
+            border-radius: 20px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+        }
+
+        .quick-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .quick-head small {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .date-pills {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) 42px;
+            gap: 7px;
+            margin-bottom: 10px;
+        }
+
+        .date-pill {
+            padding: 8px 4px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--bg-elevated);
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.3;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .date-pill strong {
+            display: block;
+            color: var(--ink);
+            font-size: 11.5px;
+        }
+
+        .date-pill.active {
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            border-color: var(--rose-bright);
+            color: #fff;
+        }
+
+        .date-pill.active strong {
+            color: #fff;
+        }
+
+        .cal-trigger {
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--bg-elevated);
+            color: var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+        }
+
+        .quick-times {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+        }
+
+        .q-time {
+            padding: 8px 4px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--bg-elevated);
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .q-time.active {
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            border-color: var(--rose-bright);
+            color: #fff;
+        }
+
+        .stylist-spotlight {
+            margin: 0 18px 20px;
+            padding: 14px 15px;
+            border-radius: 20px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .stylist-pic {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4b2338, #28141e);
+            border: 1.5px solid var(--gold);
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            flex-shrink: 0;
+        }
+
+        .stylist-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .stylist-info small {
+            display: block;
+            font-size: 10.5px;
+            color: var(--muted);
+        }
+
+        .stylist-info strong {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            margin: 2px 0;
+        }
+
+        .verified-dot {
+            display: inline-grid;
+            place-items: center;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--rose-bright);
+            color: #fff;
+            font-size: 9px;
+        }
+
+        .stylist-sub {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .stylist-sub .star {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .book-pill-btn {
+            padding: 10px 15px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            color: #fff;
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px var(--rose-glow);
+            white-space: nowrap;
+        }
+
+        /* ===== Bottom Nav ===== */
+        .bottom-nav {
+            position: fixed;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            z-index: 25;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            align-items: center;
+            padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+            background: rgba(19, 9, 15, 0.95);
+            backdrop-filter: blur(16px);
+            border-top: 1px solid var(--line);
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            color: var(--muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 6px 4px;
+            border-radius: 14px;
+            position: relative;
+        }
+
+        .nav-item .nav-ico {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            color: #fff;
+        }
+
+        .nav-badge {
+            position: absolute;
+            top: 2px;
+            right: 14px;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 999px;
+            background: var(--gold);
+            color: #1f0e03;
+            font-size: 10px;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+        }
+
+        /* ===== Sheet ===== */
+        .sheet {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: none;
+        }
+
+        .sheet.open {
+            display: block;
+        }
+
+        .sheet-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(8, 3, 6, 0.74);
+            backdrop-filter: blur(4px);
+        }
+
+        .sheet-panel {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            max-height: 92vh;
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--line-strong);
+            border-radius: 26px 26px 0 0;
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translate(-50%, 100%);
+            }
+
+            to {
+                transform: translate(-50%, 0);
+            }
+        }
+
+        .sheet-handle {
+            width: 42px;
+            height: 4px;
+            background: var(--line-strong);
+            border-radius: 999px;
+            margin: 10px auto 0;
+        }
+
+        .sheet-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .sheet-head h2 {
+            margin: 0;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 22px;
+        }
+
+        .icon-btn {
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--ink);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 15px;
+            display: grid;
+            place-items: center;
+        }
+
+        .sheet-body {
+            overflow-y: auto;
+            padding: 6px 20px 14px;
+            flex: 1;
+        }
+
+        .sheet-foot {
+            padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+            border-top: 1px solid var(--line);
+            background: var(--bg-elevated);
+        }
+
+        .section {
+            padding: 14px 0;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .section-title .num {
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background: rgba(217, 67, 122, 0.22);
+            border: 1px solid var(--rose);
+            color: var(--rose-bright);
+            display: grid;
+            place-items: center;
+            font-size: 11px;
+        }
+
+        .line {
+            display: grid;
+            grid-template-columns: 40px 1fr auto auto;
+            gap: 10px;
+            align-items: center;
+            padding: 8px 0;
+        }
+
+        .line-emoji {
+            font-size: 22px;
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
+
+        .line-name {
+            font-weight: 600;
+            font-size: 13.5px;
+        }
+
+        .line-meta {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .remove-chip {
+            border: 1px solid var(--line-strong);
+            background: var(--card);
+            color: var(--muted);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .remove-chip:hover {
+            border-color: var(--rose-bright);
+            color: var(--ink);
+        }
+
+        .line-total {
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--gold);
+            min-width: 66px;
+            text-align: right;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 16px 10px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .text-input,
+        .textarea-input,
+        input[type="date"] {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--line-strong);
+            border-radius: 12px;
+            background: var(--card);
+            font-size: 13.5px;
+            color: var(--ink);
+            outline: none;
+            font-family: inherit;
+            color-scheme: dark;
+        }
+
+        .text-input:focus,
+        .textarea-input:focus,
+        input[type="date"]:focus {
+            border-color: var(--rose-bright);
+        }
+
+        .textarea-input {
+            resize: vertical;
+            min-height: 54px;
+        }
+
+        .times {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .time {
+            padding: 9px 4px;
+            border-radius: 10px;
+            border: 1px solid var(--line-strong);
+            background: var(--card);
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .time.selected {
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            border-color: var(--rose-bright);
+            color: #fff;
+        }
+
+        .time-hint {
+            margin-top: 9px;
+            font-size: 11.5px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .stylists {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .stylist {
+            padding: 8px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--line-strong);
+            background: var(--card);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .stylist.selected {
+            background: linear-gradient(135deg, var(--rose-bright), var(--rose));
+            border-color: var(--rose-bright);
+            color: #fff;
+        }
+
+        /* ===== Payment Box & Screenshot Upload ===== */
+        .pay-mode-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .pay-mode-btn {
+            padding: 9px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--line-strong);
+            background: var(--card);
+            color: var(--muted);
+            font-size: 11.5px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .pay-mode-btn.active {
+            border-color: var(--gold);
+            background: rgba(236, 192, 124, 0.14);
+            color: var(--gold);
+        }
+
+        .pay-box {
+            background: var(--card);
+            border: 1px solid rgba(236, 192, 124, 0.28);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .pay-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 0;
+            border-bottom: 1px dashed var(--line);
+            font-size: 12px;
+        }
+
+        .pay-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .pay-row strong {
+            color: var(--gold);
+            font-size: 12.5px;
+        }
+
+        .copy-btn {
+            padding: 4px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--line-strong);
+            background: var(--bg-elevated);
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .upload-drop {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1.5px dashed rgba(236, 192, 124, 0.48);
+            background: var(--card);
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .upload-drop:hover {
+            border-color: var(--rose-bright);
+            background: var(--card-soft);
+        }
+
+        .upload-drop span {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .upload-drop small {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .receipt-preview {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .receipt-preview img {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--line-strong);
+        }
+
+        .receipt-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .receipt-meta strong {
+            display: block;
+            font-size: 12px;
+            color: #86efac;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .receipt-meta small {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .field-row {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .summary {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 11px 14px;
+            margin-bottom: 10px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            padding: 2px 0;
+            color: var(--muted);
+        }
+
+        .summary-row.total {
+            border-top: 1px dashed var(--line-strong);
+            margin-top: 6px;
+            padding-top: 8px;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 13px 10px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-telegram {
+            background: #0088cc;
+            color: #fff;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted);
+            font-size: 12.5px;
+            padding: 8px;
+            margin-top: 4px;
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 84px;
+            transform: translate(-50%, 20px);
+            background: var(--card-soft);
+            border: 1px solid var(--rose);
+            color: var(--ink);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.25s;
+            z-index: 50;
+            box-shadow: var(--shadow);
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- ===== TOP BAR ===== -->
+        <header class="topbar">
+            <button class="icon-circle" id="menuBtn" aria-label="Menu">☰</button>
+            <div class="brand-center">
+                <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+                    <path d="M18 5C15 11 15 17 18 23C21 17 21 11 18 5Z" stroke="#ecc07c" stroke-width="1.8"
+                        stroke-linejoin="round" />
+                    <path d="M18 23C12 19 8 14 9 9C13 11 16 16 18 23Z" stroke="#ecc07c" stroke-width="1.8"
+                        stroke-linejoin="round" />
+                    <path d="M18 23C24 19 28 14 27 9C23 11 20 16 18 23Z" stroke="#ecc07c" stroke-width="1.8"
+                        stroke-linejoin="round" />
+                    <path d="M18 24C10 23 5 19 4 15C9 15 14 18 18 24Z" stroke="#ecc07c" stroke-width="1.8"
+                        stroke-linejoin="round" />
+                    <path d="M18 24C26 23 31 19 32 15C27 15 22 18 18 24Z" stroke="#ecc07c" stroke-width="1.8"
+                        stroke-linejoin="round" />
+                </svg>
+                <div>
+                    <h1>Zema &amp; Gold</h1>
+                    <p>Shuruba · Wigs · Bridal</p>
+                </div>
+            </div>
+            <button class="icon-circle" id="notifBtn" aria-label="Booking Summary">
+                🔔<span class="badge-dot" id="notifDot" style="display:none"></span>
+            </button>
+        </header>
+
+        <!-- ===== GREETING + SEARCH ===== -->
+        <section class="greeting-row">
+            <div>
+                <h2 id="greetingTitle">Selam, Gorgeous 👋</h2>
+                <p>Reserve your chair · Zero waiting</p>
+            </div>
+            <div class="loc-pill">📍 Bole, Addis</div>
+        </section>
+
+        <div class="search-wrap">
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchInput" placeholder="Search Shuruba, Frontal, Bridal, Gel Nails...">
+            </div>
+        </div>
+
+        <!-- ===== HERO PROMO BANNER ===== -->
+        <section class="hero-banner">
+            <div class="hero-art">
+                <span>👑</span>
+                <small>ሹሩባ &amp; Bridal</small>
+            </div>
+            <div class="hero-content">
+                <div class="hero-top">
+                    <h3 class="hero-title">Habesha Bridal<br>&amp; Melse Glam</h3>
+                    <div class="price-seal">
+                        <span>From</span>
+                        <strong>Br 4,500</strong>
+                    </div>
+                </div>
+                <p class="hero-sub">Bridal Makeup • Traditional Shuruba • Glow Trial</p>
+                <button class="hero-cta" id="heroBookBridal">Select Package →</button>
+            </div>
+        </section>
+
+        <!-- ===== 4-TILE CATEGORY GRID ===== -->
+        <div class="cat-grid" id="catGrid"></div>
+        <div class="cats-sub" id="catsSub"></div>
+
+        <!-- ===== SERVICES ===== -->
+        <div class="sec-head">
+            <h3 id="servicesHeading">Popular Ethiopian Salon Services</h3>
+            <button class="sec-link" id="viewAllBtn">View All →</button>
+        </div>
+        <main class="services" id="services"></main>
+
+        <!-- ===== QUICK DATE & TIME ===== -->
+        <section class="quick-card">
+            <div class="quick-head">
+                <span>📅 Reserve Your Chair</span>
+                <small>Instant confirmation</small>
+            </div>
+            <div class="date-pills" id="datePills"></div>
+            <div class="quick-times" id="quickTimes"></div>
+        </section>
+
+        <!-- ===== FEATURED STYLIST ===== -->
+        <section class="stylist-spotlight">
+            <div class="stylist-pic">💇🏽‍♀️</div>
+            <div class="stylist-info">
+                <small>Master Specialist</small>
+                <strong><span id="spotStylistName">Tigist (Shuruba &amp; Frontal)</span> <span
+                        class="verified-dot">✓</span></strong>
+                <div class="stylist-sub">Senior Stylist · <span class="star">★ 4.9</span> (540 Addis clients)</div>
+            </div>
+            <button class="book-pill-btn" id="openSheet">Book ›</button>
+        </section>
+    </div>
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-nav="home">
+            <span class="nav-ico">🏠</span>
+            <span>Home</span>
+        </button>
+        <button class="nav-item" data-nav="bookings">
+            <span class="nav-ico">📅</span>
+            <span>Booked</span>
+            <span class="nav-badge" id="barCount">0</span>
+        </button>
+        <button class="nav-item" data-nav="services">
+            <span class="nav-ico">⊞</span>
+            <span>Menu</span>
+        </button>
+        <button class="nav-item" data-nav="offers">
+            <span class="nav-ico">👑</span>
+            <span>Bridal</span>
+        </button>
+        <button class="nav-item" data-nav="profile">
+            <span class="nav-ico">👤</span>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <!-- ===== BOOKING SHEET ===== -->
+    <div class="sheet" id="sheet">
+        <div class="sheet-backdrop" data-close></div>
+        <div class="sheet-panel">
+            <div class="sheet-handle"></div>
+            <div class="sheet-head">
+                <h2>Your Salon Booking</h2>
+                <button class="icon-btn" data-close aria-label="Close">✕</button>
+            </div>
+
+            <div class="sheet-body">
+                <!-- 1. Selected Services (Max 1 per service) -->
+                <section class="section">
+                    <div class="section-title"><span class="num">1</span> Selected Services (1 per style)</div>
+                    <div id="cartList"></div>
+                </section>
+
+                <!-- 2. Date & Time -->
+                <section class="section">
+                    <div class="section-title"><span class="num">2</span> Date &amp; Chair Time</div>
+                    <label class="field-label" for="dateInput">Select appointment date</label>
+                    <input type="date" id="dateInput">
+                    <div class="times" id="times"></div>
+                    <div class="time-hint" id="timeHint"></div>
+                </section>
+
+                <!-- 3. Stylist -->
+                <section class="section">
+                    <div class="section-title"><span class="num">3</span> Choose Specialist</div>
+                    <div class="stylists" id="stylists"></div>
+                </section>
+
+                <!-- 4. Payment Details & Screenshot Upload -->
+                <section class="section">
+                    <div class="section-title"><span class="num">4</span> Deposit / Payment &amp; Screenshot</div>
+
+                    <div class="pay-mode-row">
+                        <button class="pay-mode-btn active" id="modeDeposit">30% Booking Deposit</button>
+                        <button class="pay-mode-btn" id="modeFull">100% Full Payment</button>
+                    </div>
+
+                    <div class="pay-box">
+                        <div class="pay-row">
+                            <div>
+                                <div style="color:var(--muted);font-size:11px">CBE Account (Commercial Bank)</div>
+                                <strong>1000482917362 · Zema &amp; Gold Salon</strong>
+                            </div>
+                            <button class="copy-btn" data-copy="1000482917362">Copy</button>
+                        </div>
+                        <div class="pay-row">
+                            <div>
+                                <div style="color:var(--muted);font-size:11px">Telebirr / Salon Reception Phone</div>
+                                <strong>0911 24 88 90</strong>
+                            </div>
+                            <button class="copy-btn" data-copy="0911248890">Copy</button>
+                        </div>
+                    </div>
+
+                    <label class="upload-drop" for="paymentProofInput">
+                        <span style="font-size:20px">📸</span>
+                        <span>Upload Payment Screenshot</span>
+                        <small>Attach CBE Mobile or Telebirr receipt screenshot</small>
+                    </label>
+                    <input type="file" id="paymentProofInput" accept="image/*" style="display:none">
+
+                    <div id="receiptPreviewBox"></div>
+                </section>
+
+                <!-- 5. Client Details -->
+                <section class="section">
+                    <div class="section-title"><span class="num">5</span> Your Details</div>
+                    <div class="field-row">
+                        <div class="field">
+                            <label class="field-label" for="custName">Full name</label>
+                            <input type="text" id="custName" class="text-input" placeholder="Selamawit Kebede">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="custPhone">Phone number (for SMS/call)</label>
+                            <input type="tel" id="custPhone" class="text-input" placeholder="0911..." inputmode="tel">
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="custNotes">Hair / style notes (optional)</label>
+                            <textarea id="custNotes" class="textarea-input"
+                                placeholder="e.g. Bringing own hair extensions, wedding event at 5 PM..."></textarea>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="sheet-foot">
+                <div class="summary" id="summary"></div>
+                <div class="btn-grid">
+                    <button class="btn btn-telegram" id="tgBtn">✈️ Telegram</button>
+                    <button class="btn btn-whatsapp" id="waBtn">💬 WhatsApp</button>
+                </div>
+                <button class="btn btn-ghost" id="clearBtn">Clear selection</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        /* ============================================================
+           1. SALON CONFIG (CUSTOMIZE IN 30 SECONDS BEFORE COLD CALL)
+           ============================================================ */
+        const CONFIG = {
+            salon: "Zema & Gold Salon",
+            telegramUser: "mina12344567",
+            whatsappNumber: "251935340105",
+            cbeAccount: "1000482917362",
+            salonPhone: "0911248890",
+            currency: "Br",
+            openHour: 8,
+            closeHour: 20,
+            slotMinutes: 30
+        };
+
+        /* ============================================================
+           2. AUTHENTIC ETHIOPIAN BEAUTY SALON SERVICES
+           ============================================================ */
+        const SERVICES = [
+            // Shuruba & Braids
+            { id: "shuruba_trad", name: "Traditional Shuruba", amh: "ባህላዊ ሹሩባ", desc: "Intricate Ethiopian cornrows, neat parting & scalp oil", price: 750, duration: 120, cat: "shuruba", tag: "Most Booked", emoji: "👑" },
+            { id: "albaso", name: "Albaso & Crown Braids", amh: "አልባሶ ሹሩባ", desc: "Royal raised crown styling for holidays & weddings", price: 1100, duration: 150, cat: "shuruba", tag: "Signature", emoji: "✨" },
+            { id: "knotless", name: "Knotless Box Braids", amh: "ኖትለስ ሹሩባ", desc: "Lightweight waist-length braids, tension-free", price: 1800, duration: 210, cat: "shuruba", tag: "Trending", emoji: "💇🏽‍♀️" },
+            { id: "goddess_boho", name: "Boho / Goddess Braids", amh: "ቦሆ ሹሩባ", desc: "Braids blended with soft human/water curls", price: 2200, duration: 240, cat: "shuruba", emoji: "🌺" },
+
+            // Hair, Wigs & Silk Press
+            { id: "frontal_install", name: "HD Frontal / Wig Install", amh: "ፍሮንታል ዊግ", desc: "Melt lace, pluck hairline, baby hairs & styling", price: 1600, duration: 120, cat: "hair", tag: "VIP", emoji: "💁🏽‍♀️" },
+            { id: "silk_press", name: "Silk Press & Steam", amh: "ሲልክ ፕረስ እና ስቲም", desc: "Deep hydration steam + glossy bounce press", price: 950, duration: 90, cat: "hair", emoji: "💨" },
+            { id: "wash_retwist", name: "Natural Wash & Twist-Out", amh: "የተፈጥሮ ፀጉር እጥበት", desc: "Sulfate-free wash, detangle & nourishing twist", price: 600, duration: 60, cat: "hair", emoji: "🌿" },
+            { id: "keratin_smooth", name: "Keratin Protein Treatment", amh: "ኬራቲን ትሪትመንት", desc: "Frizz control, repair & 8-week silky shine", price: 2500, duration: 150, cat: "hair", emoji: "🧴" },
+
+            // Bridal & Makeup
+            { id: "bridal_full", name: "Habesha Bridal & Melse", amh: "የሙሽራ እና መልስ ሜካፕ", desc: "Full bridal glam, lash set, hair styling & touch-up kit", price: 4500, duration: 180, cat: "bridal", tag: "Bridal", emoji: "👰🏽‍♀️" },
+            { id: "mize_glam", name: "Bridesmaid (Mize) Glam", amh: "የሚዜ ሜካፕ", desc: "Soft radiant glam + lashes for wedding guests", price: 1500, duration: 75, cat: "bridal", emoji: "💄" },
+            { id: "graduation_glam", name: "Graduation / Event Makeup", amh: "የምርቃት እና ፓርቲ ሜካፕ", desc: "Long-wear HD camera makeup + strip lashes", price: 1300, duration: 60, cat: "bridal", emoji: "📸" },
+
+            // Nails & Pedi
+            { id: "gel_builder", name: "BIAB / Builder Gel Nails", amh: "ጄል ጥፍር", desc: "Natural nail strengthening + glossy gel color", price: 750, duration: 60, cat: "nails", tag: "Popular", emoji: "💅🏽" },
+            { id: "acrylic_set", name: "Acrylic / Soft Gel Extensions", amh: "አክሪሊክ ጥፍር", desc: "Custom length, French tip or chrome finish", price: 1300, duration: 90, cat: "nails", emoji: "💖" },
+            { id: "deluxe_pedi", name: "Deluxe Spa Pedicure", amh: "ፔዲኪዩር", desc: "Warm herbal soak, callus scrub, massage & gel polish", price: 800, duration: 60, cat: "nails", emoji: "🦶🏽" },
+
+            // Skin & Spa
+            { id: "qasil_facial", name: "Qasil & Honey Glow Facial", amh: "የፊት ፅዳት (ፌሻል)", desc: "Deep pore steam, natural brightening mask & hydration", price: 1100, duration: 60, cat: "spa", emoji: "🧖🏽‍♀️" },
+            { id: "brow_lash", name: "Brow Threading & Tint", amh: "ቅንድብ ማስተካከል", desc: "Clean arch shaping + henna/brow tint", price: 350, duration: 30, cat: "spa", emoji: "🪡" },
+            { id: "moroccan_bath", name: "Moroccan Bath & Body Scrub", amh: "ሞሮካን ባዝ", desc: "Full steam exfoliation, black soap & body oil", price: 1800, duration: 90, cat: "spa", tag: "Luxury", emoji: "🛁" },
+            { id: "aroma_massage", name: "Full Body Aroma Massage", amh: "ሙሉ ሰውነት ማሳጅ", desc: "60-min deep relaxation with warm essential oils", price: 1300, duration: 60, cat: "spa", emoji: "💆🏽‍♀️" }
+        ];
+
+        const TILE_CATS = [
+            { id: "shuruba", label: "Shuruba & Braids", icon: "👑" },
+            { id: "hair", label: "Wigs & Silk Press", icon: "💇🏽‍♀️" },
+            { id: "bridal", label: "Bridal & Melse", icon: "💄" },
+            { id: "nails", label: "Nails & Pedi", icon: "💅🏽" }
+        ];
+
+        const SUB_CATS = [
+            { id: "all", label: "All Menu" },
+            { id: "spa", label: "Facial, Moroccan Bath & Spa" }
+        ];
+
+        const STYLISTS = [
+            "Any available",
+            "Tigist (Shuruba & Frontal)",
+            "Rahel (Bridal & Makeup)",
+            "Mahlet (Nails & Pedi)",
+            "Selam (Silk Press & Spa)"
+        ];
+
+        /* ============================================================
+           3. STATE
+           ============================================================ */
+        const STORE_KEY = "zemagold_salon_v1";
+        const $ = (id) => document.getElementById(id);
+
+        let selectedServices = {}; // { [id]: true } — max 1 per service
+        let liked = {};
+        let activeCat = "all";
+        let showAll = false;
+        let searchQuery = "";
+        let payMode = "deposit"; // "deposit" (30%) or "full" (100%)
+        let selectedDate = "";
+        let selectedTime = "";
+        let selectedStylist = "Tigist (Shuruba & Frontal)";
+        let customer = { name: "", phone: "", notes: "" };
+        let paymentProof = { name: "", dataUrl: "" };
+
+        /* ============================================================
+           4. HELPERS
+           ============================================================ */
+        function money(n) { return CONFIG.currency + " " + Math.round(n).toLocaleString(); }
+
+        function pickedList() {
+            return Object.keys(selectedServices)
+                .filter(id => selectedServices[id])
+                .map(id => SERVICES.find(s => s.id === id))
+                .filter(Boolean);
+        }
+
+        function subtotal() {
+            return pickedList().reduce((sum, s) => sum + s.price, 0);
+        }
+
+        function payableNow() {
+            const total = subtotal();
+            return payMode === "deposit" ? Math.round(total * 0.3) : total;
+        }
+
+        function totalDuration() {
+            return pickedList().reduce((sum, s) => sum + s.duration, 0);
+        }
+
+        function formatDuration(min) {
+            if (!min) return "0 min";
+            if (min < 60) return min + " min";
+            const h = Math.floor(min / 60);
+            const m = min % 60;
+            return m === 0 ? h + " hr" : h + "h " + m + "m";
+        }
+
+        function formatTime12(h, m) {
+            const period = h >= 12 ? "PM" : "AM";
+            const h12 = h % 12 || 12;
+            return h12 + ":" + String(m).padStart(2, "0") + " " + period;
+        }
+
+        function todayISO(offsetDays = 0) {
+            const d = new Date();
+            d.setDate(d.getDate() + offsetDays);
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, "0");
+            const day = String(d.getDate()).padStart(2, "0");
+            return `${y}-${m}-${day}`;
+        }
+
+        function formatDateLabel(dateStr) {
+            if (!dateStr) return "";
+            const d = new Date(dateStr + "T00:00:00");
+            return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+        }
+
+        let toastTimer;
+        function toast(msg) {
+            const t = $("toast");
+            t.textContent = msg;
+            t.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+        }
+
+        /* ============================================================
+           5. PERSISTENCE
+           ============================================================ */
+        function save() {
+            try {
+                localStorage.setItem(STORE_KEY, JSON.stringify({
+                    selectedServices, liked, payMode, selectedDate, selectedTime, selectedStylist, customer,
+                    paymentProof: { name: paymentProof.name, dataUrl: paymentProof.dataUrl }
+                }));
+            } catch (e) { }
+        }
+
+        function load() {
+            try {
+                const raw = localStorage.getItem(STORE_KEY);
+                if (raw) {
+                    const data = JSON.parse(raw);
+                    selectedServices = data.selectedServices || {};
+                    liked = data.liked || {};
+                    payMode = data.payMode || "deposit";
+                    selectedDate = data.selectedDate || todayISO(0);
+                    selectedTime = data.selectedTime || "10:00 AM";
+                    selectedStylist = data.selectedStylist || "Tigist (Shuruba & Frontal)";
+                    customer = data.customer || { name: "", phone: "", notes: "" };
+                    paymentProof = data.paymentProof || { name: "", dataUrl: "" };
+                } else {
+                    selectedDate = todayISO(0);
+                    selectedTime = "10:00 AM";
+                }
+            } catch (e) {
+                selectedDate = todayISO(0);
+            }
+        }
+
+        /* ============================================================
+           6. RENDERERS
+           ============================================================ */
+        function renderCategories() {
+            $("catGrid").innerHTML = TILE_CATS.map(c => `
+                <button class="cat-tile ${activeCat === c.id ? "active" : ""}" data-cat="${c.id}">
+                    <span class="cat-ico">${c.icon}</span>
+                    <span>${c.label}</span>
+                </button>
+            `).join("");
+
+            $("catsSub").innerHTML = SUB_CATS.map(c => `
+                <button class="cat-pill ${activeCat === c.id ? "active" : ""}" data-cat="${c.id}">
+                    ${c.label}
+                </button>
+            `).join("");
+
+            document.querySelectorAll("[data-cat]").forEach(btn => {
+                btn.onclick = () => {
+                    activeCat = btn.dataset.cat;
+                    showAll = true;
+                    renderCategories();
+                    renderServices();
+                };
+            });
+        }
+
+        function renderServices() {
+            const q = searchQuery.trim().toLowerCase();
+            let list = SERVICES.filter(s => {
+                const catMatch = activeCat === "all" || s.cat === activeCat;
+                const qMatch = !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || (s.amh && s.amh.includes(q));
+                return catMatch && qMatch;
+            });
+
+            if (activeCat === "all" && !showAll && !q) {
+                list = list.slice(0, 6);
+                $("servicesHeading").textContent = "Popular Ethiopian Salon Services";
+                $("viewAllBtn").textContent = "View Full Menu →";
+            } else {
+                const label = [...TILE_CATS, ...SUB_CATS].find(x => x.id === activeCat)?.label || "All Services";
+                $("servicesHeading").textContent = q ? `Search Results (${list.length})` : label;
+                $("viewAllBtn").textContent = activeCat === "all" && !q ? "Show Top 6" : "All Menu →";
+            }
+
+            if (list.length === 0) {
+                $("services").innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--muted);font-size:13px;">No matching service found. Try searching "Shuruba", "Frontal", or "Bridal".</div>`;
+                return;
+            }
+
+            $("services").innerHTML = list.map(s => {
+                const isPicked = !!selectedServices[s.id];
+                const isLiked = !!liked[s.id];
+                return `
+                    <article class="svc ${isPicked ? "selected-card" : ""}">
+                        <div class="svc-visual">
+                            <span class="svc-dur-badge">${formatDuration(s.duration)}</span>
+                            <button class="fav-btn ${isLiked ? "liked" : ""}" data-fav="${s.id}" aria-label="Favorite">
+                                ${isLiked ? "♥" : "♡"}
+                            </button>
+                            <div class="svc-emoji">${s.emoji}</div>
+                            ${s.tag ? `<span class="svc-tag">${s.tag}</span>` : ""}
+                        </div>
+                        <div class="svc-body">
+                            <div class="svc-name">${s.name}</div>
+                            ${s.amh ? `<div class="svc-amh">${s.amh}</div>` : ""}
+                            <div class="svc-desc">${s.desc}</div>
+                            <div class="svc-foot">
+                                <span class="price">${money(s.price)}</span>
+                                <button class="pick-btn ${isPicked ? "picked" : ""}" data-toggle="${s.id}">
+                                    ${isPicked ? "✓ Added" : "+ Select"}
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            $("services").querySelectorAll("[data-toggle]").forEach(b => {
+                b.onclick = () => toggleService(b.dataset.toggle);
+            });
+
+            $("services").querySelectorAll("[data-fav]").forEach(b => {
+                b.onclick = () => {
+                    const id = b.dataset.fav;
+                    liked[id] = !liked[id];
+                    save();
+                    renderServices();
+                };
+            });
+        }
+
+        function toggleService(id) {
+            const s = SERVICES.find(x => x.id === id);
+            if (!s) return;
+            if (selectedServices[id]) {
+                delete selectedServices[id];
+                toast(`Removed ${s.name}`);
+            } else {
+                selectedServices[id] = true;
+                toast(`Selected ${s.name}`);
+            }
+            save();
+            renderServices();
+            renderCart();
+        }
+
+        function renderQuickBooking() {
+            const pills = [0, 1, 2, 3].map(offset => {
+                const iso = todayISO(offset);
+                const d = new Date(iso + "T00:00:00");
+                const top = offset === 0 ? "Today" : d.toLocaleDateString("en-US", { weekday: "short" });
+                const bot = d.toLocaleDateString("en-US", { day: "numeric", month: "short" });
+                return `
+                    <button class="date-pill ${selectedDate === iso ? "active" : ""}" data-qdate="${iso}">
+                        ${top}<strong>${bot}</strong>
+                    </button>
+                `;
+            }).join("");
+
+            $("datePills").innerHTML = pills + `<button class="cal-trigger" id="openCalSheet" title="More dates">📅</button>`;
+
+            const quickSlots = ["9:00 AM", "11:00 AM", "2:00 PM", "4:30 PM"];
+            $("quickTimes").innerHTML = quickSlots.map(t => `
+                <button class="q-time ${selectedTime === t ? "active" : ""}" data-qtime="${t}">${t}</button>
+            `).join("");
+
+            document.querySelectorAll("[data-qdate]").forEach(b => {
+                b.onclick = () => {
+                    selectedDate = b.dataset.qdate;
+                    $("dateInput").value = selectedDate;
+                    save();
+                    renderQuickBooking();
+                    renderTimeSlots();
+                    renderSummary();
+                };
+            });
+
+            document.querySelectorAll("[data-qtime]").forEach(b => {
+                b.onclick = () => {
+                    selectedTime = b.dataset.qtime;
+                    save();
+                    renderQuickBooking();
+                    renderTimeSlots();
+                    renderSummary();
+                    toast("Chair reserved for " + selectedTime);
+                };
+            });
+
+            $("openCalSheet").onclick = openSheet;
+        }
+
+        function renderTimeSlots() {
+            const slots = [];
+            for (let h = CONFIG.openHour; h < CONFIG.closeHour; h++) {
+                for (let m = 0; m < 60; m += CONFIG.slotMinutes) {
+                    slots.push(formatTime12(h, m));
+                }
+            }
+            $("times").innerHTML = slots.map(t => `
+                <button class="time ${selectedTime === t ? "selected" : ""}" data-slot="${t}">${t}</button>
+            `).join("");
+
+            $("times").querySelectorAll("[data-slot]").forEach(b => {
+                b.onclick = () => {
+                    selectedTime = b.dataset.slot;
+                    save();
+                    renderTimeSlots();
+                    renderQuickBooking();
+                    renderSummary();
+                };
+            });
+
+            $("timeHint").textContent = selectedDate && selectedTime
+                ? `Appointment set for ${formatDateLabel(selectedDate)} at ${selectedTime}`
+                : "Choose your preferred date and chair time";
+        }
+
+        function renderStylists() {
+            $("stylists").innerHTML = STYLISTS.map(name => `
+                <button class="stylist ${selectedStylist === name ? "selected" : ""}" data-stylist="${name}">
+                    ${name}
+                </button>
+            `).join("");
+
+            $("stylists").querySelectorAll("[data-stylist]").forEach(b => {
+                b.onclick = () => {
+                    selectedStylist = b.dataset.stylist;
+                    $("spotStylistName").textContent = selectedStylist === "Any available" ? "Tigist (Shuruba & Frontal)" : selectedStylist;
+                    save();
+                    renderStylists();
+                    renderSummary();
+                };
+            });
+        }
+
+        function renderPayMode() {
+            $("modeDeposit").classList.toggle("active", payMode === "deposit");
+            $("modeFull").classList.toggle("active", payMode === "full");
+        }
+
+        function renderReceiptPreview() {
+            if (!paymentProof.dataUrl) {
+                $("receiptPreviewBox").innerHTML = "";
+                return;
+            }
+            $("receiptPreviewBox").innerHTML = `
+                <div class="receipt-preview">
+                    <img src="${paymentProof.dataUrl}" alt="Payment Receipt">
+                    <div class="receipt-meta">
+                        <strong>✓ ${paymentProof.name || "Receipt attached"}</strong>
+                        <small>Ready to verify with salon</small>
+                    </div>
+                    <button class="remove-chip" id="removeProofBtn">Remove</button>
+                </div>
+            `;
+            $("removeProofBtn").onclick = () => {
+                paymentProof = { name: "", dataUrl: "" };
+                $("paymentProofInput").value = "";
+                save();
+                renderReceiptPreview();
+                renderSummary();
+                toast("Payment screenshot removed");
+            };
+        }
+
+        function renderCart() {
+            const list = pickedList();
+            const count = list.length;
+            $("barCount").textContent = count;
+            $("notifDot").style.display = count > 0 ? "block" : "none";
+
+            if (count === 0) {
+                $("cartList").innerHTML = `<div class="empty-cart">No services selected yet.<br>Tap <strong>+ Select</strong> on any style to add it once.</div>`;
+            } else {
+                $("cartList").innerHTML = list.map(s => `
+                    <div class="line">
+                        <div class="line-emoji">${s.emoji}</div>
+                        <div>
+                            <div class="line-name">${s.name}</div>
+                            <div class="line-meta">${s.amh ? s.amh + " · " : ""}${formatDuration(s.duration)}</div>
+                        </div>
+                        <button class="remove-chip" data-rem="${s.id}">Remove</button>
+                        <div class="line-total">${money(s.price)}</div>
+                    </div>
+                `).join("");
+
+                $("cartList").querySelectorAll("[data-rem]").forEach(b => {
+                    b.onclick = () => toggleService(b.dataset.rem);
+                });
+            }
+            renderSummary();
+        }
+
+        function renderSummary() {
+            const list = pickedList();
+            const total = subtotal();
+            const dueNow = payableNow();
+            const dur = totalDuration();
+            const count = list.length;
+            const proofStatus = paymentProof.name ? `✓ ${paymentProof.name}` : "Not attached";
+
+            $("summary").innerHTML = `
+                <div class="summary-row"><span>Services (${count})</span><span>${formatDuration(dur)}</span></div>
+                <div class="summary-row"><span>Date &amp; Time</span><span>${formatDateLabel(selectedDate) || "—"} · ${selectedTime || "—"}</span></div>
+                <div class="summary-row"><span>Service Total</span><span>${money(total)}</span></div>
+                <div class="summary-row"><span>Receipt Screenshot</span><span>${proofStatus}</span></div>
+                <div class="summary-row total">
+                    <span>${payMode === "deposit" ? "30% Deposit Due Now" : "Full Amount Due"}</span>
+                    <span>${money(dueNow)}</span>
+                </div>
+            `;
+            $("tgBtn").disabled = count === 0;
+            $("waBtn").disabled = count === 0;
+        }
+
+        /* ============================================================
+           7. BOOKING MESSAGE & SHEET CONTROLS
+           ============================================================ */
+        function buildBookingMessage() {
+            const lines = pickedList().map(s => `• ${s.name}${s.amh ? ` (${s.amh})` : ""} — ${money(s.price)}`).join("\n");
+
+            return [
+                `👑 *New Salon Booking — ${CONFIG.salon}*`,
+                ``,
+                `*Selected Services:*`,
+                lines,
+                ``,
+                `📅 *Date:* ${formatDateLabel(selectedDate)}`,
+                `⏰ *Chair Time:* ${selectedTime}`,
+                `💇🏽‍♀️ *Specialist:* ${selectedStylist}`,
+                `⏱ *Est. Duration:* ${formatDuration(totalDuration())}`,
+                `💰 *Total Service Price:* ${money(subtotal())}`,
+                `💳 *Paying Now (${payMode === "deposit" ? "30% Deposit" : "100% Full"}):* ${money(payableNow())}`,
+                `🏦 *Account:* CBE ${CONFIG.cbeAccount} / Telebirr ${CONFIG.salonPhone}`,
+                `📸 *Receipt Screenshot:* ${paymentProof.name ? `Attached (${paymentProof.name}) — sending screenshot next` : "Will attach screenshot"}`,
+                ``,
+                `👤 *Client:* ${customer.name || "Not provided"}`,
+                `📞 *Phone:* ${customer.phone || "Not provided"}`,
+                customer.notes ? `📝 *Notes:* ${customer.notes}` : ""
+            ].filter(Boolean).join("\n");
+        }
+
+        function openSheet() {
+            $("sheet").classList.add("open");
+            renderCart();
+            renderPayMode();
+            renderReceiptPreview();
+        }
+
+        function closeSheet() {
+            $("sheet").classList.remove("open");
+        }
+
+        /* ============================================================
+           8. INIT & EVENTS
+           ============================================================ */
+        load();
+
+        $("dateInput").min = todayISO(0);
+        $("dateInput").value = selectedDate;
+        $("custName").value = customer.name;
+        $("custPhone").value = customer.phone;
+        $("custNotes").value = customer.notes;
+        if (customer.name) {
+            $("greetingTitle").textContent = `Selam, ${customer.name.split(" ")[0]} 👋`;
+        }
+
+        renderCategories();
+        renderServices();
+        renderQuickBooking();
+        renderTimeSlots();
+        renderStylists();
+        renderCart();
+        renderPayMode();
+        renderReceiptPreview();
+
+        $("openSheet").onclick = openSheet;
+        $("notifBtn").onclick = openSheet;
+        $("menuBtn").onclick = () => {
+            activeCat = "all";
+            showAll = true;
+            searchQuery = "";
+            $("searchInput").value = "";
+            renderCategories();
+            renderServices();
+            toast("Showing full Ethiopian salon menu");
+        };
+
+        $("searchInput").oninput = (e) => {
+            searchQuery = e.target.value;
+            renderServices();
+        };
+
+        $("heroBookBridal").onclick = () => {
+            selectedServices["bridal_full"] = true;
+            save();
+            renderServices();
+            openSheet();
+        };
+
+        $("viewAllBtn").onclick = () => {
+            if (activeCat !== "all" || searchQuery) {
+                activeCat = "all";
+                searchQuery = "";
+                $("searchInput").value = "";
+                showAll = true;
+            } else {
+                showAll = !showAll;
+            }
+            renderCategories();
+            renderServices();
+        };
+
+        document.querySelectorAll("[data-close]").forEach(el => el.onclick = closeSheet);
+
+        $("modeDeposit").onclick = () => {
+            payMode = "deposit";
+            save();
+            renderPayMode();
+            renderSummary();
+        };
+
+        $("modeFull").onclick = () => {
+            payMode = "full";
+            save();
+            renderPayMode();
+            renderSummary();
+        };
+
+        document.querySelectorAll("[data-copy]").forEach(btn => {
+            btn.onclick = () => {
+                const val = btn.dataset.copy;
+                navigator.clipboard?.writeText(val);
+                toast(`Copied ${val}`);
+            };
+        });
+
+        $("paymentProofInput").onchange = (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                paymentProof = { name: file.name, dataUrl: String(reader.result || "") };
+                save();
+                renderReceiptPreview();
+                renderSummary();
+                toast("Payment screenshot attached");
+            };
+            reader.readAsDataURL(file);
+        };
+
+        $("dateInput").onchange = (e) => {
+            selectedDate = e.target.value;
+            save();
+            renderQuickBooking();
+            renderTimeSlots();
+            renderSummary();
+        };
+
+        $("custName").oninput = (e) => {
+            customer.name = e.target.value;
+            $("greetingTitle").textContent = customer.name.trim()
+                ? `Selam, ${customer.name.trim().split(" ")[0]} 👋`
+                : "Selam, Gorgeous 👋";
+            save();
+        };
+        $("custPhone").oninput = (e) => { customer.phone = e.target.value; save(); };
+        $("custNotes").oninput = (e) => { customer.notes = e.target.value; save(); };
+
+        $("tgBtn").onclick = () => {
+            const text = encodeURIComponent(buildBookingMessage());
+            window.open(`https://t.me/${CONFIG.telegramUser}?text=${text}`, "_blank");
+        };
+
+        $("waBtn").onclick = () => {
+            const text = encodeURIComponent(buildBookingMessage());
+            window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${text}`, "_blank");
+        };
+
+        $("clearBtn").onclick = () => {
+            selectedServices = {};
+            paymentProof = { name: "", dataUrl: "" };
+            $("paymentProofInput").value = "";
+            save();
+            renderServices();
+            renderCart();
+            renderReceiptPreview();
+            toast("Selection cleared");
+        };
+
+        document.querySelectorAll(".nav-item").forEach(item => {
+            item.onclick = () => {
+                document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+                item.classList.add("active");
+                const tab = item.dataset.nav;
+                if (tab === "bookings") openSheet();
+                else if (tab === "services") {
+                    activeCat = "all";
+                    showAll = true;
+                    renderCategories();
+                    renderServices();
+                    $("services").scrollIntoView({ behavior: "smooth" });
+                } else if (tab === "offers") {
+                    activeCat = "bridal";
+                    renderCategories();
+                    renderServices();
+                    $("services").scrollIntoView({ behavior: "smooth" });
+                } else if (tab === "profile") {
+                    openSheet();
+                    setTimeout(() => $("custName").focus(), 300);
+                } else {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+            };
+        });
+    </script>
+</body>
+
+</html>
